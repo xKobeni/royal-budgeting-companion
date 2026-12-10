@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796834788739,
+      "tag": "0000_simple_shaman",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796876988262,
+      "tag": "0001_sour_hedge_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796895647386,
+      "tag": "0002_talented_riptide",
+      "breakpoints": true
+    }
+  ]
+}

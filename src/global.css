@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "uniwind";
+
+@import "heroui-native/styles";
+
+/* End-user path: heroui-native lives in the project's node_modules, one
+   level up from this src/global.css file. */
+@source "../node_modules/heroui-native/lib";
+
+@layer theme {
+  :root {
+    @variant light {
+      --accent: #9D009D;
+      --accent-foreground: #FFFFFF;
+      --background: #FAF8FB;
+      --foreground: #251B29;
+      --surface: #FFFFFF;
+      --surface-foreground: #251B29;
+      --surface-secondary: #F4EEF6;
+      --surface-secondary-foreground: #251B29;
+      --overlay: #FFFFFF;
+      --overlay-foreground: #251B29;
+      --muted: #716577;
+      --default: #EFE7F2;
+      --default-foreground: #251B29;
+      --field-background: #FFFFFF;
+      --field-foreground: #251B29;
+      --field-placeholder: #716577;
+      --field-border: #E9E2EC;
+      --border: #E9E2EC;
+      --separator: #DDD2E2;
+      --focus: #9D009D;
+
+      --rbc-income: #15803D;
+      --rbc-expense: #C62828;
+      --rbc-warning: #B45309;
+      --rbc-lavender: #F7EAF7;
+      --rbc-orchid: #B51CB7;
+      --rbc-plum: #590B69;
+      --rbc-deep-plum: #410641;
+
+      --rbc-cat-green-bg: #E7F7EE;
+      --rbc-cat-green-fg: #15803D;
+      --rbc-cat-orange-bg: #FEF1E2;
+      --rbc-cat-orange-fg: #B45309;
+      --rbc-cat-blue-bg: #EAF1FE;
+      --rbc-cat-blue-fg: #2563EB;
+      --rbc-cat-pink-bg: #FCE9F1;
+      --rbc-cat-pink-fg: #C62828;
+      --rbc-cat-gray-bg: #EFEBF2;
+      --rbc-cat-gray-fg: #594D60;
+    }
+
+    @variant dark {
+      --accent: #DC77DC;
+      --accent-foreground: #25102A;
+      --background: #19121C;
+      --foreground: #F7F1F8;
+      --surface: #261C29;
+      --surface-foreground: #F7F1F8;
+      --surface-secondary: #302435;
+      --surface-secondary-foreground: #F7F1F8;
+      --overlay: #2A1F2E;
+      --overlay-foreground: #F7F1F8;
+      --muted: #BBAFBE;
+      --default: #35283A;
+      --default-foreground: #F7F1F8;
+      --field-background: #261C29;
+      --field-foreground: #F7F1F8;
+      --field-placeholder: #BBAFBE;
+      --field-border: #3B2D40;
+      --border: #3B2D40;
+      --separator: #49384F;
+      --focus: #DC77DC;
+
+      --rbc-income: #86EFAC;
+      --rbc-expense: #FCA5A5;
+      --rbc-warning: #FCD34D;
+      --rbc-lavender: #38243D;
+      --rbc-orchid: #D96BD9;
+      --rbc-plum: #4B1057;
+      --rbc-deep-plum: #2F0732;
+
+      --rbc-cat-green-bg: #173C29;
+      --rbc-cat-green-fg: #77D59A;
+      --rbc-cat-orange-bg: #46321D;
+      --rbc-cat-orange-fg: #FFC17A;
+      --rbc-cat-blue-bg: #29364B;
+      --rbc-cat-blue-fg: #ADBDFF;
+      --rbc-cat-pink-bg: #492735;
+      --rbc-cat-pink-fg: #FFADBE;
+      --rbc-cat-gray-bg: #3C3440;
+      --rbc-cat-gray-fg: #C9C0CF;
+    }
+  }
+}
+
+@theme inline {
+  --color-rbc-income: var(--rbc-income);
+  --color-rbc-expense: var(--rbc-expense);
+  --color-rbc-warning: var(--rbc-warning);
+  --color-rbc-lavender: var(--rbc-lavender);
+  --color-rbc-orchid: var(--rbc-orchid);
+  --color-rbc-plum: var(--rbc-plum);
+  --color-rbc-deep-plum: var(--rbc-deep-plum);
+  --color-rbc-cat-green-bg: var(--rbc-cat-green-bg);
+  --color-rbc-cat-green-fg: var(--rbc-cat-green-fg);
+  --color-rbc-cat-orange-bg: var(--rbc-cat-orange-bg);
+  --color-rbc-cat-orange-fg: var(--rbc-cat-orange-fg);
+  --color-rbc-cat-blue-bg: var(--rbc-cat-blue-bg);
+  --color-rbc-cat-blue-fg: var(--rbc-cat-blue-fg);
+  --color-rbc-cat-pink-bg: var(--rbc-cat-pink-bg);
+  --color-rbc-cat-pink-fg: var(--rbc-cat-pink-fg);
+  --color-rbc-cat-gray-bg: var(--rbc-cat-gray-bg);
+  --color-rbc-cat-gray-fg: var(--rbc-cat-gray-fg);
+}

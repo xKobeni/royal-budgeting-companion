@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Royal Budgeting Companion",
+    "slug": "royal-budgeting-companion",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "royal-budgeting-companion",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rbc.royalbudgetingcompanion.provisional"
+    },
+    "android": {
+      "package": "com.rbc.royalbudgetingcompanion.provisional",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#9D009D"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/branding/school-logo.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#FAF8FB",
+          "dark": {
+            "backgroundColor": "#19121C"
+          }
+        }
+      ],
+      "expo-status-bar",
+      "expo-sqlite",
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

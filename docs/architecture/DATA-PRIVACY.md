@@ -1,0 +1,9 @@
+# Privacy and data ownership
+
+The original proposal requires voluntary use and private financial information. No school dashboard, required login, school ID, email, bank account number, remote data store, advertising or analytics tracking. Collect only what is required locally. School pilot feedback must be voluntary and avoid real financial details. Use fictional data in demonstrations and tests.
+
+App-private storage does not imply encryption. Evaluate SQLCipher with version-compatible custom Expo development builds, secure key storage, device authentication and key recovery behavior; document threat model (lost or shared device, backups, screenshots, debug logs). Persistent balance hiding is a display preference, not access control or encryption. RBC has no required account and the current application does not send personal budgeting records to the school. The Privacy screen must not claim database encryption or biometric protection. Default notifications must omit financial amounts. Do not log records or embed them in crash reports.
+
+Backup: explicit user action, versioned portable data, integrity validation and preview before replacing records; atomic restore or recovery path on failure. Warn that exports may contain sensitive data and that uninstall/clear data can erase records. Consider encrypted backup format before school release; never claim a plaintext JSON backup is secure. Reset requires explicit confirmation and removes ledger, settings and relevant keys/files; explain what external copies remain. Handle permissions denied/cancelled gracefully. Verify offline operation with a standalone/native build, not only Metro development sessions.
+
+Do not claim regulatory compliance or official school endorsement without review. Any future data collection/sync requires owner approval, a new privacy design and appropriate school consent/approval. This document is an engineering privacy baseline, not a legal opinion.

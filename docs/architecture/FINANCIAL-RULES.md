@@ -1,0 +1,23 @@
+# Financial rules — domain contracts (Phases 04E–04G)
+
+All money is PHP represented by safe integers in centavos, e.g. ₱100.50 = 10050. Parse input as validated decimal text with up to two fractional digits, not by multiplying an imprecise float. Reject zero/negative transaction magnitudes, invalid local calendar dates, overflow and malformed values; allow an explicitly recorded opening balance to be zero. Use checked integer arithmetic for sums and localized PHP display. A negative available balance may be recorded and clearly shown with a warning; do not silently clamp it.
+
+| Entry                |  Available funds | Expenses | Allocated savings |
+| -------------------- | ---------------: | -------: | ----------------: |
+| Opening funds        | + opening amount |        0 |                 0 |
+| Income               |         + amount |        0 |                 0 |
+| Expense              |         - amount | + amount |                 0 |
+| Savings contribution |         - amount |        0 |          + amount |
+| Savings withdrawal   |         + amount |        0 |          - amount |
+
+Available balance = opening funds + income − expenses − contributions + withdrawals. Total funds = available balance + net allocated savings. Opening funds are not income in period reports. Budget remaining = limit − eligible expense total; progress = expense / positive limit. Savings progress = current goal balance / positive target. Display progress over 100% when useful, clamp visual bars only. Contributions do not count as expenses. Budgets are plans, not money movements; unused limits never change available funds. SQLite ledger rows are authoritative; every total is derived from those rows rather than stored as a second mutable value.
+
+**Example:** opening ₱0, income ₱5,000, expenses ₱3,500, savings contribution ₱500 gives available ₱1,000, savings ₱500, total ₱1,500. Withdraw ₱200 -> available ₱1,200, savings ₱300, total unchanged. A ₱4,000 expense limit leaves ₱500 (87.5% used).
+
+Calendar periods: local date, Monday–Sunday weeks, calendar months; use half-open intervals [start, end). The same expense may appear in daily, weekly and monthly comparisons but is recorded once. The same period definition applies while navigating historical periods; limit changes create a new effective-dated budget version and close the previous version, rather than rewriting the old limit. Removing a budget stops its current version without altering prior versions. Period change does not erase transactions, opening balance or savings. Do not create extra income from carryover. No automatic budget rollover by default. Warn at 80%, indicate reached at 100%, and clearly mark overspending; recompute after transaction edits/deletes without duplicating alerts.
+
+Goal withdrawals cannot exceed allocated goal funds. A savings transfer may make available funds negative, which must be shown clearly; the goal balance itself may never become negative. Validate affected goal histories after backdated edits/deletes. Goal completion is derived from its balance relative to its target; withdrawals or edits may return a completed goal to active. Archiving retains the goal, its balance and every ledger link; funded goals cannot be silently deleted. Archived goals cannot receive new transfers. Categories in use are archived or explicitly reassigned, not cascade-deleted. Editing/deleting commits one atomic operation and recomputes dependent summaries; undo must be consistent and durable. Recurring records require unique rule/occurrence identity so retry does not duplicate entries. Backups validate all amounts, references and version before replacing data.
+
+Analytics are read-only projections of committed SQLite transactions. Use the same half-open local-date ranges and Monday-based weeks as budgets. Count only income and expenses in cash-flow comparisons; keep opening funds separate, and report savings contributions and withdrawals independently. Category totals use stable category IDs and include archived categories for historical records. Period comparisons compare adjacent daily, weekly or calendar-month ranges. Insights must describe observed records or budget/goal status only; do not make forecasts or infer unsupported behavior.
+
+Acceptance fixtures: zero ledger, decimal cents, repeated additions, expense correction/deletion, contribution/withdrawal conservation, negative available balance, excess withdrawal rejection, period boundaries (week/month/year/leap day), archived categories, duplicate occurrences, failed writes and backup round trip. Test derived summaries against known integer results and property-based invariants.
