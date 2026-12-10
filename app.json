@@ -1,21 +1,22 @@
 {
   "expo": {
-    "name": "Royal Budgeting Companion",
+    "name": "RBC",
     "slug": "royal-budgeting-companion",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/branding/school-logo.png",
     "scheme": "royal-budgeting-companion",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.rbc.royalbudgetingcompanion.provisional"
+      "bundleIdentifier": "com.rbc.royalbudgetingcompanion"
     },
     "android": {
-      "package": "com.rbc.royalbudgetingcompanion.provisional",
+      "package": "com.rbc.royalbudgetingcompanion",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#9D009D"
+        "foregroundImage": "./assets/branding/school-logo.png",
+        "backgroundColor": "#FFFFFF"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -41,6 +42,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "d3fb5912-95af-43d3-9f45-042f307def45"
+      }
     }
   }
 }
