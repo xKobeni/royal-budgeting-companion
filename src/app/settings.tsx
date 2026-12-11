@@ -1,6 +1,7 @@
+import { getDataOperation, subscribeDataOperation } from "@/core/dataManagement/operation";
 import { Switch, Typography } from "heroui-native";
 import { useRouter } from "expo-router";
-import { useEffect, useRef, useState, type JSX, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type JSX, type ReactNode } from "react";
 import { View } from "react-native";
 import { Uniwind } from "uniwind";
 
@@ -21,6 +22,11 @@ import { useMotionPreference } from "@/theme/MotionPreferenceContext";
 import { setHapticFeedbackEnabled } from "@/utils/haptics";
 
 export default function SettingsScreen(): JSX.Element {
+  const operation = useSyncExternalStore(
+    subscribeDataOperation,
+    getDataOperation,
+    getDataOperation
+  );
   const router = useRouter();
   const { preferences, savePreferences } = useUserPreferences();
   const { setOverrideMode } = useMotionPreference();
@@ -36,16 +42,6 @@ export default function SettingsScreen(): JSX.Element {
   );
   const [saving, setSaving] = useState(false);
   const saveLock = useRef(false);
-
-  useEffect(() => {
-    setPreferredName(preferences.preferredName ?? "");
-    setRole(preferences.role ?? "student");
-    setPeriod(preferences.preferredBudgetPeriod);
-    setAppearance(preferences.appearance);
-    setHideBalances(preferences.hideBalances);
-    setHapticsEnabled(preferences.hapticsEnabled);
-    setMotionPreference(preferences.motionPreference);
-  }, [preferences]);
 
   const handleSave = async () => {
     if (saveLock.current) return;
@@ -63,6 +59,7 @@ export default function SettingsScreen(): JSX.Element {
         motionPreference,
       };
       await savePreferences(nextPreferences);
+      setPreferredName(nextPreferences.preferredName ?? "");
       Uniwind.setTheme(appearance);
       setHapticFeedbackEnabled(hapticsEnabled);
       setOverrideMode(motionPreference);
@@ -171,7 +168,7 @@ export default function SettingsScreen(): JSX.Element {
         label={saving ? "Saving..." : "Save settings"}
         size="lg"
         fullWidth
-        isDisabled={saving}
+        isDisabled={saving || !!operation}
         onPress={() => void handleSave()}
       />
     </RoyalScreenShell>

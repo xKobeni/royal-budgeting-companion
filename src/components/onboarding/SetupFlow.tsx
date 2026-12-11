@@ -1,3 +1,4 @@
+import { DataManagementSection } from "@/components/dataManagement/DataManagementSection";
 import {
   ArrowLeft,
   Building2,
@@ -414,6 +415,7 @@ export function SetupFlow(): JSX.Element {
           </ScrollView>
 
           <View style={{ gap: 8, paddingTop: 12, paddingBottom: 8 }}>
+            <DataManagementSection onboarding />
             {introPage < INTRO_PAGES.length - 1 ? (
               <RbcButton
                 label="Continue"

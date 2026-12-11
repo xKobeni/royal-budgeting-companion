@@ -1,3 +1,4 @@
+import { DataManagementSection } from "@/components/dataManagement/DataManagementSection";
 import { useRouter } from "expo-router";
 import { Typography, useThemeColor } from "heroui-native";
 import {
@@ -8,7 +9,6 @@ import {
   FileText,
   Info,
   LayoutGrid,
-  LockKeyhole,
   Settings2,
   Tags,
 } from "lucide-react-native";
@@ -86,18 +86,14 @@ export default function MoreTab(): JSX.Element {
           onPress={() => router.push("/settings")}
         />
         <DestinationRow
-          title="Privacy"
-          detail="Learn where your records are stored and what RBC does not do."
-          icon={<LockKeyhole size={20} color={accentColor} />}
-          onPress={() => router.push("/privacy")}
-        />
-        <DestinationRow
           title="About RBC"
           detail="School identity, app version and project purpose."
           icon={<Info size={20} color={accentColor} />}
           onPress={() => router.push("/about")}
         />
       </View>
+
+      <DataManagementSection />
 
       <View className="gap-2">
         <RbcSectionHeader title="Coming later" subtitle="These tools are not available yet." />
@@ -108,10 +104,6 @@ export default function MoreTab(): JSX.Element {
           />
           <FutureFeature label="Calendar" icon={<CalendarDays size={16} color={accentColor} />} />
           <FutureFeature label="Reports" icon={<FileText size={16} color={accentColor} />} />
-          <FutureFeature
-            label="Backup and restore"
-            icon={<LockKeyhole size={16} color={accentColor} />}
-          />
         </RbcCard>
       </View>
     </RoyalScreenShell>

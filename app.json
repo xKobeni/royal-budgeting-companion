@@ -18,7 +18,8 @@
         "foregroundImage": "./assets/branding/school-logo.png",
         "backgroundColor": "#FFFFFF"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false
     },
     "plugins": [
       "expo-router",
@@ -37,7 +38,9 @@
       ],
       "expo-status-bar",
       "expo-sqlite",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-sharing",
+      "./plugins-with-local-data-only.cjs"
     ],
     "experiments": {
       "typedRoutes": true,

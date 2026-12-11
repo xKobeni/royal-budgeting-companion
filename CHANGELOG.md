@@ -1,5 +1,32 @@
 # Changelog
 
+## Phase 05C.4 - 2026-12-11
+
+- Removed delayed tab-icon selection: icon/label highlights now crossfade from the same native pager position as the indicator; taps use the pager jumpTo path. Removed the separate 160 ms icon-scale tween; semantic selection remains tied to the authoritative route.
+
+- Added native finger-following paging across the five existing tabs through Expo Router's integrated js-top-tabs navigator, with a fixed bottom bar and animated purple position indicator. Route names, screen state, Quick Add and first-tab Android Back handling are preserved.
+- Shared sheets/dialogs/selectors, keyboard, tutorial, data operations, secondary-route focus and horizontal chart touches block tab swipes. Reduced-motion/tutorial programmatic transitions are immediate.
+- Added Expo-compatible react-native-pager-view 9.0.7 and react-native-tab-view ^4.3.0, the required peer for the bundled navigator. Device gestures and standalone APK behavior await owner review; no EAS build started.
+
+## Phase 05C.3 - 2026-12-11
+
+- Guarded profile-reset navigation with router.canDismiss before dismissAll, avoiding an unhandled POP_TO_TOP action when a restored/deleted profile remounts an empty navigation history. Startup replacement remains in place.
+
+- Fixed restore read-permission failures in Expo Go by using the FileSystem-native picker and reading its granted file directly instead of a DocumentPicker copy outside the scoped cache. External originals remain untouched; size and full backup validation remain required.
+
+- Fixed deletion/startup recovery failing with locked-table/VACUUM errors: checkpoint queries now use Expo SQLite helpers that finalize their statements before native VACUUM. Added a real SQLite active-cursor regression and busy-checkpoint coverage; recovery markers remain intact on genuine cleanup failure.
+
+- Added explicit Save to device with a native destination picker and verified JSON writes, alongside Share a copy. Existing filenames get numbered copies; cancelled/failed saves do not claim success. Refined More data/account rows with explanatory text, icons and separators.
+
+- Fixed startup recovery colliding with an active data operation: recovery waits for operations/preference writes and shares one pending promise; restore/delete reload the profile only after releasing their lock. Added three coordination regressions.
+
+- Fixed backup verification racing the SDK 58 asynchronous file write; readback and sharing now wait for write completion, with delayed-write and write-failure regression tests.
+- Owner follow-up: moved backup, restore, privacy and account deletion directly onto More; removed duplicate Privacy and the stale planned backup/restore entry.
+
+- Added Settings backup/restore/privacy and typed-confirmation local account deletion, plus onboarding restore. JSON backups preserve IDs, centavos, history and preferences; preview precedes replace-only restoration.
+- Added coordinated writes, transactional replacement and durable startup recovery across SQLite/AsyncStorage, app-private file cleanup and fresh Light onboarding after deletion. External copies remain.
+- Added SDK-compatible Expo file-system/document-picker/sharing packages and Android backup/data-transfer exclusions. Native file flows and rebuilt-app behavior require owner verification; see `docs/milestones/PHASE-05C.3-REPORT.md`.
+
 ## App v0.5.8 target (Phase 05C.2) - 2026-12-10
 - Branded splash now holds for 2.5 seconds measured from when the custom surface becomes visible: gentle crest fade/scale, staggered "RBC" / "Royal Budgeting Companion" / "Make every peso count." reveals, a decorative looping progress sweep (no fake initialization progress), and a 2200–2500 ms fade into onboarding/Home. Native handoff, error gating, background-return behavior and the dev-only replay preview are preserved; reduced motion gets a static 2.5 s hold.
 - Onboarding intro pages adopt the spec copy ("Know your money", "Spend smarter", "Reach your goals") with direction-aware horizontal page transitions, illustration fade-in, staggered title/description reveals, spring-animated pagination dots, subtle stage entrances and a 360 ms cooldown so rapid Continue/Back/Skip taps or double back presses cannot skip steps. Swipe and hardware-back behavior, role/name/opening-balance/budget-period preferences, completion persistence, first-run tutorial and opening-balance idempotency are unchanged; blank starting balance still completes at ₱0.00 with no record.

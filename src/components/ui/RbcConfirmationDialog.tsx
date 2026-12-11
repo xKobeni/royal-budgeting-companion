@@ -1,3 +1,4 @@
+import { useTabSwipeBlock } from "@/navigation/useTabSwipeBlock";
 import { Dialog } from "heroui-native";
 import type { JSX } from "react";
 import { View } from "react-native";
@@ -27,6 +28,7 @@ export function RbcConfirmationDialog({
   destructive = false,
   onConfirm,
 }: RbcConfirmationDialogProps): JSX.Element {
+  useTabSwipeBlock(isOpen);
   const { effectiveReducedMotion } = useMotionPreference();
 
   const handleConfirm = () => {
@@ -44,10 +46,7 @@ export function RbcConfirmationDialog({
         <Dialog.Overlay />
         <Dialog.Content className="gap-4 rounded-3xl border border-border bg-overlay p-5">
           <View className="flex-row items-start justify-between gap-3">
-            <Dialog.Title
-              className="flex-1"
-              style={{ fontFamily: RBC_FONT_FAMILIES.bold }}
-            >
+            <Dialog.Title className="flex-1" style={{ fontFamily: RBC_FONT_FAMILIES.bold }}>
               {title}
             </Dialog.Title>
             <Dialog.Close />

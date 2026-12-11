@@ -28,8 +28,7 @@ export default function PrivacyScreen(): JSX.Element {
       <ViewSection title="Your records">
         <RbcCard variant="surface" className="gap-3">
           <Typography.Paragraph type="body-sm">
-            Your personal financial records are stored in the app's local SQLite database on this
-            device.
+            Your personal financial records are stored in the local SQLite database on this device.
           </Typography.Paragraph>
           <Typography.Paragraph type="body-sm">
             No account or sign-in is required. RBC does not send personal budgeting records to the
@@ -42,6 +41,24 @@ export default function PrivacyScreen(): JSX.Element {
           <Typography.Paragraph type="body-sm">
             This app does not claim database encryption or biometric protection. Anyone with access
             to your unlocked device may be able to open its local records.
+          </Typography.Paragraph>
+        </RbcCard>
+      </ViewSection>
+      <ViewSection title="Backups, restoration and deletion">
+        <RbcCard variant="surface" className="gap-3">
+          <Typography.Paragraph type="body-sm">
+            Backups are manually created and managed by you. JSON backups are unencrypted and may
+            contain sensitive personal and financial information, including hidden balances. RBC
+            does not automatically upload backup files.
+          </Typography.Paragraph>
+          <Typography.Paragraph type="body-sm">
+            Restoration replaces current local records and preferences. Export your current data
+            first if you want to keep a copy.
+          </Typography.Paragraph>
+          <Typography.Paragraph type="body-sm">
+            Delete account removes the local profile and application-owned records and preferences.
+            Copies you previously exported to external locations are not automatically deleted.
+            Deletion is not forensic-grade secure erasure.
           </Typography.Paragraph>
         </RbcCard>
       </ViewSection>

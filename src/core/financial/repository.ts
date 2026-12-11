@@ -1,3 +1,4 @@
+import { assertUserMutationAllowed } from "../dataManagement/operation.ts";
 import { and, desc, eq, gte, isNull, lte, ne, or } from "drizzle-orm";
 
 import type { RbcCategoryIconName, RbcCategoryTone } from "@/components/financial/CategoryIcon";
@@ -31,10 +32,7 @@ import {
   getLocalDateString,
 } from "./ledger.ts";
 import { getDateRange, getPeriodLabel } from "./periods.ts";
-import {
-  isRbcCategoryIconName,
-  resolveRbcCategoryIcon,
-} from "../../utils/categoryIcons.ts";
+import { isRbcCategoryIconName, resolveRbcCategoryIcon } from "../../utils/categoryIcons.ts";
 
 const LOCAL_PROFILE_ID = "local";
 const FINANCIAL_ENTRY_KINDS: readonly FinancialEntryKind[] = [
@@ -188,6 +186,7 @@ export function listCategories(
 }
 
 export function createFinancialCategory(db: FinancialDatabase, draft: CategoryDraft): string {
+  assertUserMutationAllowed();
   validateCategoryDraft(draft);
   const id = createRecordId("category");
   db.transaction((tx) => {
@@ -216,6 +215,7 @@ export function updateFinancialCategory(
   id: string,
   draft: CategoryDraft
 ): void {
+  assertUserMutationAllowed();
   validateCategoryDraft(draft);
   db.transaction((tx) => {
     const existing = tx
@@ -242,6 +242,7 @@ export function updateFinancialCategory(
 }
 
 export function archiveFinancialCategory(db: FinancialDatabase, id: string): void {
+  assertUserMutationAllowed();
   const archivedAt = new Date().toISOString();
   db.transaction((tx) => {
     const existing = tx
@@ -261,6 +262,7 @@ export function archiveFinancialCategory(db: FinancialDatabase, id: string): voi
 }
 
 export function restoreFinancialCategory(db: FinancialDatabase, id: string): void {
+  assertUserMutationAllowed();
   db.transaction((tx) => {
     const existing = tx
       .select({ kind: categories.kind, name: categories.name, archivedAt: categories.archivedAt })
@@ -372,6 +374,7 @@ export function saveBudgetDefinition(
   draft: BudgetDraft,
   editingId?: string
 ): void {
+  assertUserMutationAllowed();
   assertValidAmount(draft.limitCentavos);
   if (!isBudgetPeriod(draft.period)) {
     throw new Error("Choose a supported budget period.");
@@ -420,6 +423,7 @@ export function saveBudgetDefinition(
 }
 
 export function removeBudgetDefinition(db: FinancialDatabase, id: string): void {
+  assertUserMutationAllowed();
   const today = getLocalDateString();
   const timestamp = new Date().toISOString();
   db.transaction((tx) => {
@@ -445,6 +449,7 @@ export function removeBudgetDefinition(db: FinancialDatabase, id: string): void 
 }
 
 export function createSavingsGoal(db: FinancialDatabase, draft: SavingsGoalDraft): string {
+  assertUserMutationAllowed();
   validateSavingsGoalDraft(draft);
   const id = createRecordId("goal");
   const timestamp = new Date().toISOString();
@@ -475,6 +480,7 @@ export function updateSavingsGoal(
   id: string,
   draft: SavingsGoalDraft
 ): void {
+  assertUserMutationAllowed();
   validateSavingsGoalDraft(draft);
   db.transaction((tx) => {
     const existing = tx
@@ -507,6 +513,7 @@ export function updateSavingsGoal(
 }
 
 export function archiveSavingsGoal(db: FinancialDatabase, id: string): void {
+  assertUserMutationAllowed();
   db.transaction((tx) => {
     const existing = tx
       .select({ id: savingsGoals.id, status: savingsGoals.status })
@@ -531,6 +538,7 @@ export function archiveSavingsGoal(db: FinancialDatabase, id: string): void {
 }
 
 export function hideSavingsGoal(db: FinancialDatabase, id: string): void {
+  assertUserMutationAllowed();
   db.transaction((tx) => {
     const goal = tx
       .select({ status: savingsGoals.status, hiddenAt: savingsGoals.hiddenAt })
@@ -556,6 +564,7 @@ export function hideSavingsGoal(db: FinancialDatabase, id: string): void {
 }
 
 export function restoreSavingsGoal(db: FinancialDatabase, id: string): void {
+  assertUserMutationAllowed();
   db.transaction((tx) => {
     const goal = tx
       .select({
@@ -594,6 +603,7 @@ export function restoreSavingsGoal(db: FinancialDatabase, id: string): void {
 }
 
 export function deleteSavingsGoal(db: FinancialDatabase, id: string): void {
+  assertUserMutationAllowed();
   db.transaction((tx) => {
     const goal = tx
       .select({ id: savingsGoals.id })
@@ -708,6 +718,7 @@ export function createFinancialTransaction(
   db: FinancialDatabase,
   draft: TransactionDraft
 ): LedgerSummary {
+  assertUserMutationAllowed();
   validateDraft(draft);
   const transactionId = createRecordId();
   const timestamp = new Date().toISOString();
@@ -748,6 +759,7 @@ export function updateFinancialTransaction(
   id: string,
   draft: TransactionDraft
 ): LedgerSummary {
+  assertUserMutationAllowed();
   validateDraft(draft);
   const timestamp = new Date().toISOString();
   const note = normalizeNote(draft.note);
@@ -796,6 +808,7 @@ export function updateFinancialTransaction(
 }
 
 export function deleteFinancialTransaction(db: FinancialDatabase, id: string): LedgerSummary {
+  assertUserMutationAllowed();
   const summary = db.transaction((tx) => {
     const existing = tx
       .select({

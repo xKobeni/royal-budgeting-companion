@@ -1,3 +1,4 @@
+import { useTabSwipeBlock } from "@/navigation/useTabSwipeBlock";
 import { BottomSheet, CloseButton, type BottomSheetRef, useThemeColor } from "heroui-native";
 import {
   forwardRef,
@@ -56,6 +57,15 @@ export const RbcBottomSheet = forwardRef<BottomSheetRef, RbcBottomSheetProps>(
     { title, description, detents = ["auto"], children, footer, onDismiss, onVisibilityChange },
     ref
   ) {
+    const [swipeBlocked, setSwipeBlocked] = useState(false);
+    useTabSwipeBlock(swipeBlocked);
+    const handleVisibility = useCallback(
+      (visible: boolean) => {
+        setSwipeBlocked(visible);
+        onVisibilityChange?.(visible);
+      },
+      [onVisibilityChange]
+    );
     if (useNativeTrueSheetBackend) {
       return (
         <NativeTrueSheetWrapper
@@ -65,7 +75,7 @@ export const RbcBottomSheet = forwardRef<BottomSheetRef, RbcBottomSheetProps>(
           detents={detents}
           footer={footer}
           onDismiss={onDismiss}
-          onVisibilityChange={onVisibilityChange}
+          onVisibilityChange={handleVisibility}
         >
           {children}
         </NativeTrueSheetWrapper>
@@ -79,7 +89,7 @@ export const RbcBottomSheet = forwardRef<BottomSheetRef, RbcBottomSheetProps>(
         description={description}
         footer={footer}
         onDismiss={onDismiss}
-        onVisibilityChange={onVisibilityChange}
+        onVisibilityChange={handleVisibility}
       >
         {children}
       </FallbackModalSheet>

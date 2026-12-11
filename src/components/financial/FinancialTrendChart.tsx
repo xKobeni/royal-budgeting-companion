@@ -1,3 +1,4 @@
+import { useTabSwipeTouchGuard } from "@/navigation/useTabSwipeBlock";
 import { Typography, useThemeColor } from "heroui-native";
 import { useMemo, useState, type JSX } from "react";
 import { Pressable, ScrollView, View } from "react-native";
@@ -20,6 +21,7 @@ export function FinancialTrendChart({
   points,
   hideAmounts = false,
 }: FinancialTrendChartProps): JSX.Element {
+  const swipeGuard = useTabSwipeTouchGuard();
   const [accent, border, muted] = useThemeColor(["accent", "border", "muted"]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [chartWidth, setChartWidth] = useState(280);
@@ -128,6 +130,7 @@ export function FinancialTrendChart({
       </View>
 
       <ScrollView
+        {...swipeGuard}
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: 6 }}

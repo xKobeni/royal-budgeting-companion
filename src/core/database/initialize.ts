@@ -1,10 +1,8 @@
+import { assertUserMutationAllowed } from "../dataManagement/operation.ts";
 import { eq } from "drizzle-orm";
 
 import { assertValidAmount } from "../financial/ledger.ts";
-import {
-  INITIAL_BALANCE_SOURCE_ID,
-  type UserPreferences,
-} from "../../storage/userPreferences.ts";
+import { INITIAL_BALANCE_SOURCE_ID, type UserPreferences } from "../../storage/userPreferences.ts";
 
 import { getDefaultCategories } from "./categories.ts";
 import type { FinancialDatabase } from "./types";
@@ -16,6 +14,7 @@ export function initializeLocalProfile(
   db: FinancialDatabase,
   preferences: UserPreferences
 ): boolean {
+  assertUserMutationAllowed();
   if (!preferences.onboardingComplete || !preferences.role) {
     throw new Error("Complete the local profile before initializing financial storage.");
   }
@@ -37,7 +36,7 @@ export function initializeLocalProfile(
 
   db.transaction((tx) => {
     const existingProfile = tx
-      .select({ id: userProfiles.id })
+      .select()
       .from(userProfiles)
       .where(eq(userProfiles.id, LOCAL_PROFILE_ID))
       .get();
@@ -52,7 +51,17 @@ export function initializeLocalProfile(
     };
 
     if (existingProfile) {
-      tx.update(userProfiles).set(profileValues).where(eq(userProfiles.id, LOCAL_PROFILE_ID)).run();
+      if (
+        existingProfile.role !== role ||
+        existingProfile.preferredName !== preferences.preferredName ||
+        existingProfile.preferredPeriod !== preferences.preferredBudgetPeriod ||
+        existingProfile.appearance !== preferences.appearance
+      ) {
+        tx.update(userProfiles)
+          .set(profileValues)
+          .where(eq(userProfiles.id, LOCAL_PROFILE_ID))
+          .run();
+      }
     } else {
       tx.insert(userProfiles)
         .values({

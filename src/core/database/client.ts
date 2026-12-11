@@ -41,7 +41,9 @@ export function getFinancialDatabase(): Promise<FinancialDatabase> {
 async function openDatabase(): Promise<FinancialDatabase> {
   const sqlite = await SQLite.openDatabaseAsync(DATABASE_NAME);
   try {
-    await sqlite.execAsync("PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;");
+    await sqlite.execAsync(
+      "PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA secure_delete = ON;"
+    );
     const db = drizzle(sqlite, { schema });
     await migrate(db, migrations);
     return db;

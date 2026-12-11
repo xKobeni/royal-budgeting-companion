@@ -1,3 +1,9 @@
+import { recoverDataManagement } from "@/core/dataManagement/nativeDataManagement";
+import {
+  getDataOperation,
+  subscribeDataOperation,
+  subscribeProfileReload,
+} from "@/core/dataManagement/operation";
 import {
   PlusJakartaSans_400Regular,
   PlusJakartaSans_500Medium,
@@ -5,15 +11,22 @@ import {
   PlusJakartaSans_700Bold,
   useFonts,
 } from "@expo-google-fonts/plus-jakarta-sans";
-import { Stack } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { HeroUINativeProvider } from "heroui-native";
-import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type JSX,
+} from "react";
 import { Pressable, StatusBar, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Uniwind, useUniwind } from "uniwind";
-
 import { BrandedSplashScreen } from "@/components/BrandedSplashScreen";
 import { AppTutorialOverlay, AppTutorialProvider } from "@/components/tutorial/AppTutorial";
 import { SplashPreviewContext } from "@/state/SplashPreviewContext";
@@ -24,23 +37,30 @@ import type { UserPreferences } from "@/storage/userPreferences";
 import { MotionPreferenceProvider, useMotionPreference } from "@/theme/MotionPreferenceContext";
 import { RBC_FONT_FAMILIES } from "@/theme/tokens";
 import { setHapticFeedbackEnabled } from "@/utils/haptics";
-
 import "../global.css";
-
 SplashScreen.preventAutoHideAsync().catch((error: unknown) => {
   console.warn("Unable to keep the native splash screen visible during startup.", error);
 });
-
 interface SplashRequest {
   id: number;
   mode: "startup" | "preview";
 }
-
 function RootNavigator({
   onHideNativeSplash,
+  resetNavigation,
 }: {
   onHideNativeSplash: () => Promise<void>;
+  resetNavigation: boolean;
 }): JSX.Element {
+  const router = useRouter();
+  const resetDone = useRef(false);
+  useEffect(() => {
+    if (resetNavigation && !resetDone.current) {
+      resetDone.current = true;
+      if (router.canDismiss()) router.dismissAll();
+      router.replace("/");
+    }
+  }, [resetNavigation, router]);
   const { theme } = useUniwind();
   const { effectiveReducedMotion } = useMotionPreference();
   const requestId = useRef(0);
@@ -58,7 +78,6 @@ function RootNavigator({
   const completeSplash = useCallback((completedId: number) => {
     setSplashRequest((current) => (current?.id === completedId ? null : current));
   }, []);
-
   const heroConfig = useMemo(
     () => ({
       animation: effectiveReducedMotion ? ("disable-all" as const) : undefined,
@@ -71,7 +90,6 @@ function RootNavigator({
     }),
     [effectiveReducedMotion]
   );
-
   return (
     <HeroUINativeProvider config={heroConfig}>
       <SplashPreviewContext.Provider value={replaySplash}>
@@ -115,8 +133,12 @@ function RootNavigator({
     </HeroUINativeProvider>
   );
 }
-
 export default function RootLayout(): JSX.Element | null {
+  const operation = useSyncExternalStore(
+    subscribeDataOperation,
+    getDataOperation,
+    getDataOperation
+  );
   const [fontsLoaded, fontError] = useFonts({
     PlusJakartaSans_400Regular,
     PlusJakartaSans_500Medium,
@@ -128,7 +150,6 @@ export default function RootLayout(): JSX.Element | null {
   const [retrying, setRetrying] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const splashHidden = useRef(false);
-
   const hideSplash = useCallback(async () => {
     if (splashHidden.current) {
       return;
@@ -141,11 +162,19 @@ export default function RootLayout(): JSX.Element | null {
       console.error("Unable to hide the native splash screen.", error);
     }
   }, []);
-
+  useEffect(
+    () =>
+      subscribeProfileReload(() => {
+        setPreferences(null);
+        setStartupError(null);
+        setLoadAttempt((attempt) => attempt + 1);
+      }),
+    []
+  );
   useEffect(() => {
     let active = true;
-    userPreferencesRepository
-      .load()
+    recoverDataManagement()
+      .then(() => userPreferencesRepository.load())
       .then(async (loadedPreferences) => {
         await initializeFinancialStorage(loadedPreferences);
         const synchronizedPreferences = await userPreferencesRepository.load();
@@ -168,13 +197,11 @@ export default function RootLayout(): JSX.Element | null {
       active = false;
     };
   }, [loadAttempt]);
-
   useEffect(() => {
     if ((fontsLoaded || fontError) && startupError !== null) {
       hideSplash();
     }
   }, [fontError, fontsLoaded, hideSplash, startupError]);
-
   if ((!fontsLoaded && !fontError) || (!preferences && startupError === null)) {
     return null;
   }
@@ -185,7 +212,7 @@ export default function RootLayout(): JSX.Element | null {
         {preferences ? (
           <UserPreferencesProvider initialPreferences={preferences}>
             <MotionPreferenceProvider initialMode={preferences.motionPreference}>
-              <RootNavigator onHideNativeSplash={hideSplash} />
+              <RootNavigator onHideNativeSplash={hideSplash} resetNavigation={loadAttempt > 0} />
             </MotionPreferenceProvider>
           </UserPreferencesProvider>
         ) : (
@@ -199,11 +226,20 @@ export default function RootLayout(): JSX.Element | null {
             />
           </MotionPreferenceProvider>
         )}
+        {operation === "restore" || operation === "delete" ? (
+          <View
+            className="absolute inset-0 items-center justify-center bg-background px-6"
+            accessibilityViewIsModal
+          >
+            <Text accessibilityLiveRegion="polite" className="text-foreground">
+              Updating local records… please wait.
+            </Text>
+          </View>
+        ) : null}
       </GestureHandlerRootView>
     </SafeAreaProvider>
   );
 }
-
 function StartupErrorScreen({
   onRetry,
   retrying,

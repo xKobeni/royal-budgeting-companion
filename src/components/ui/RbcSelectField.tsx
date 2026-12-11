@@ -1,3 +1,4 @@
+import { useTabSwipeBlock } from "@/navigation/useTabSwipeBlock";
 import { Typography, useThemeColor } from "heroui-native";
 import { Check, ChevronDown, Search } from "lucide-react-native";
 import { useMemo, useState, type JSX } from "react";
@@ -48,6 +49,7 @@ export function RbcSelectField({
   accessibilityLabel,
 }: RbcSelectFieldProps): JSX.Element {
   const [open, setOpen] = useState(false);
+  useTabSwipeBlock(open);
   const [query, setQuery] = useState("");
   const [headerHeight, setHeaderHeight] = useState(0);
   const { height: windowHeight } = useWindowDimensions();
@@ -89,11 +91,7 @@ export function RbcSelectField({
         className="min-h-[48px] flex-row items-center gap-3 rounded-2xl border border-border bg-surface px-3.5"
       >
         {selected?.icon ? (
-          <CategoryIcon
-            icon={selected.icon}
-            tone={selected.tone ?? "purple"}
-            size="sm"
-          />
+          <CategoryIcon icon={selected.icon} tone={selected.tone ?? "purple"} size="sm" />
         ) : null}
         <Typography.Paragraph
           type="body-sm"
@@ -130,9 +128,7 @@ export function RbcSelectField({
               edges={["top", "bottom"]}
               style={{ paddingHorizontal: 20, paddingBottom: 8 }}
             >
-              <View
-                onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}
-              >
+              <View onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
                 <View className="mb-3 mt-2 items-center">
                   <View className="h-1 w-10 rounded-full" style={{ backgroundColor: border }} />
                 </View>
@@ -192,17 +188,9 @@ export function RbcSelectField({
                       } ${option.disabled ? "opacity-50" : ""}`}
                     >
                       {option.icon ? (
-                        <CategoryIcon
-                          icon={option.icon}
-                          tone={option.tone ?? "purple"}
-                          size="sm"
-                        />
+                        <CategoryIcon icon={option.icon} tone={option.tone ?? "purple"} size="sm" />
                       ) : null}
-                      <Typography.Paragraph
-                        type="body-sm"
-                        numberOfLines={1}
-                        className="flex-1"
-                      >
+                      <Typography.Paragraph type="body-sm" numberOfLines={1} className="flex-1">
                         {option.label}
                       </Typography.Paragraph>
                       {isSelected ? <Check size={18} color={foreground} /> : null}

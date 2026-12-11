@@ -259,7 +259,7 @@ function parsePendingStartingBalance(value: unknown): PendingStartingBalance | n
   };
 }
 
-function isValidPreferences(value: UserPreferences): boolean {
+export function isValidPreferences(value: UserPreferences): boolean {
   return (
     value.version === USER_PREFERENCES_VERSION &&
     typeof value.onboardingComplete === "boolean" &&
