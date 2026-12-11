@@ -1,10 +1,12 @@
+import { PiggyBank, Target } from "lucide-react-native";
 import { useEffect, type JSX, type ReactNode } from "react";
-import { View } from "react-native";
+import { Text, View } from "react-native";
 import Animated, {
   Easing,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withRepeat,
   withSequence,
   withTiming,
@@ -12,7 +14,6 @@ import Animated, {
 import Svg, {
   Circle,
   Defs,
-  Ellipse,
   LinearGradient,
   Path,
   Rect,
@@ -21,11 +22,8 @@ import Svg, {
 } from "react-native-svg";
 
 import type { RbcAnimatedProps } from "@/components/animated/types";
-import {
-  useRbcAnimationColors,
-  useRbcPlayback,
-} from "@/components/animated/useAnimationControls";
-import { RBC_ANIMATION_SIZES, RBC_MOTION } from "@/theme/tokens";
+import { useRbcAnimationColors, useRbcPlayback } from "@/components/animated/useAnimationControls";
+import { RBC_ANIMATION_SIZES, RBC_FONT_FAMILIES, RBC_MOTION } from "@/theme/tokens";
 
 function OnboardingBackdrop({
   size,
@@ -48,14 +46,8 @@ function OnboardingBackdrop({
         </Defs>
         <Circle cx="140" cy="120" r="99" fill={colors.border} opacity={0.45} />
         <Circle cx="140" cy="120" r="79" fill={colors.lavender} />
-        <Path
-          d="M224 57l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"
-          fill={colors.orchid}
-        />
-        <Path
-          d="M52 155l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"
-          fill={colors.orchid}
-        />
+        <Path d="M224 57l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill={colors.orchid} />
+        <Path d="M52 155l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill={colors.orchid} />
         {children}
       </Svg>
     </View>
@@ -63,7 +55,7 @@ function OnboardingBackdrop({
 }
 
 /**
- * 1. "Every peso counts" — wallet, peeking note, and floating PHP coin.
+ * 1. "Know your money" — wallet, peeking note, and floating PHP coin.
  */
 export function OnboardingWalletIllustration({
   size = RBC_ANIMATION_SIZES.onboarding,
@@ -71,7 +63,7 @@ export function OnboardingWalletIllustration({
   loop = false,
   playTrigger = 0,
   onAnimationFinish,
-  accessibilityLabel = "Every peso counts wallet illustration",
+  accessibilityLabel = "Know your money wallet illustration",
 }: RbcAnimatedProps): JSX.Element {
   const colors = useRbcAnimationColors();
   const { shouldAnimate, shouldLoop, notifyFinished } = useRbcPlayback({
@@ -123,7 +115,13 @@ export function OnboardingWalletIllustration({
         <Rect x="63" y="88" width="154" height="99" rx="22" fill="url(#rbcOnboardGrad)" />
         <Rect x="161" y="113" width="62" height="36" rx="12" fill={colors.plum} />
         <Circle cx="173" cy="131" r="4" fill="#FFFFFF" />
-        <Path d="M81 165h32" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity={0.75} />
+        <Path
+          d="M81 165h32"
+          stroke="#FFFFFF"
+          strokeWidth="3"
+          strokeLinecap="round"
+          opacity={0.75}
+        />
 
         <Circle
           cx="140"
@@ -150,7 +148,7 @@ export function OnboardingWalletIllustration({
 }
 
 /**
- * 2. "Stay in control" — budgeting card, progress bar, expense columns, and check badge.
+ * 2. "Spend smarter" — budgeting card, progress bar, expense columns, and check badge.
  */
 export function OnboardingBudgetIllustration({
   size = RBC_ANIMATION_SIZES.onboarding,
@@ -158,7 +156,7 @@ export function OnboardingBudgetIllustration({
   loop = false,
   playTrigger = 0,
   onAnimationFinish,
-  accessibilityLabel = "Stay in control budgeting illustration",
+  accessibilityLabel = "Spend smarter budgeting illustration",
 }: RbcAnimatedProps): JSX.Element {
   const colors = useRbcAnimationColors();
   const { shouldAnimate, shouldLoop, notifyFinished } = useRbcPlayback({
@@ -240,7 +238,8 @@ export function OnboardingBudgetIllustration({
 }
 
 /**
- * 3. "Make your goals happen" — piggy bank and target peso coin.
+ * 3. "Reach your goals" — layered lucide PiggyBank with a peso coin drop
+ * and a Target badge over the shared lavender backdrop.
  */
 export function OnboardingGoalsIllustration({
   size = RBC_ANIMATION_SIZES.onboarding,
@@ -248,7 +247,7 @@ export function OnboardingGoalsIllustration({
   loop = false,
   playTrigger = 0,
   onAnimationFinish,
-  accessibilityLabel = "Make your goals happen savings illustration",
+  accessibilityLabel = "Reach your goals savings illustration",
 }: RbcAnimatedProps): JSX.Element {
   const colors = useRbcAnimationColors();
   const { shouldAnimate, shouldLoop, notifyFinished } = useRbcPlayback({
@@ -258,72 +257,137 @@ export function OnboardingGoalsIllustration({
     onAnimationFinish,
   });
 
-  const bounce = useSharedValue(0);
+  const coinY = useSharedValue(0);
+  const coinOpacity = useSharedValue(1);
 
   useEffect(() => {
     if (!shouldAnimate) {
-      bounce.value = 0;
+      // Reduced motion / paused: coin rests visible above the piggy.
+      coinY.value = 0;
+      coinOpacity.value = 1;
       return;
     }
 
-    const seq = withSequence(
-      withTiming(-6, { duration: Math.round(RBC_MOTION.piggyDropMs * 0.65), easing: Easing.out(Easing.cubic) }),
-      withTiming(0, { duration: Math.round(RBC_MOTION.piggyDropMs * 0.65), easing: Easing.out(Easing.cubic) }, (finished) => {
+    const dropMs = RBC_MOTION.piggyDropMs;
+    const fallMs = Math.round(dropMs * 0.65);
+    const holdMs = Math.round(dropMs * 0.35);
+    const coinTravel = Math.round(size * 0.26);
+
+    // Coin fades in above the piggy, drops in, then vanishes on arrival.
+    const opacitySeq = withSequence(
+      withTiming(1, { duration: 100, easing: Easing.out(Easing.cubic) }),
+      withTiming(1, { duration: fallMs }),
+      withTiming(0, { duration: 180, easing: Easing.out(Easing.cubic) }, (finished) => {
         if (finished && !shouldLoop) {
           runOnJS(notifyFinished)();
         }
-      })
+      }),
+      withDelay(holdMs, withTiming(0, { duration: 1 }))
+    );
+    const ySeq = withSequence(
+      withTiming(0, { duration: 100 }),
+      withTiming(coinTravel, { duration: fallMs, easing: Easing.in(Easing.cubic) }),
+      withTiming(coinTravel, { duration: holdMs + 180 }),
+      withTiming(0, { duration: 1 })
     );
 
-    bounce.value = shouldLoop ? withRepeat(seq, -1, false) : seq;
-  }, [shouldAnimate, shouldLoop, playTrigger, bounce, notifyFinished]);
+    if (shouldLoop) {
+      coinOpacity.value = withRepeat(opacitySeq, -1, false);
+      coinY.value = withRepeat(ySeq, -1, false);
+    } else {
+      coinOpacity.value = opacitySeq;
+      coinY.value = ySeq;
+    }
+  }, [shouldAnimate, shouldLoop, playTrigger, coinY, coinOpacity, size, notifyFinished]);
 
-  const animStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: bounce.value }],
+  const coinStyle = useAnimatedStyle(() => ({
+    opacity: coinOpacity.value,
+    transform: [{ translateY: coinY.value }],
   }));
+
+  const height = Math.round((size * 240) / 280);
+  const pigSize = Math.round(size * 0.4);
+  const coinSize = Math.max(16, Math.round(size * 0.14));
+  const badgeSize = Math.round(size * 0.2);
 
   return (
     <Animated.View
       accessible
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
-      style={animStyle}
+      style={{ width: size, height }}
     >
       <OnboardingBackdrop size={size}>
-        <Ellipse cx="135" cy="139" rx="77" ry="53" fill="url(#rbcOnboardGrad)" />
-        <Path d="M181 98l27-22 4 42" fill={colors.accent} />
-        <Rect x="76" y="171" width="24" height="31" rx="8" fill={colors.plum} />
-        <Rect x="158" y="171" width="24" height="31" rx="8" fill={colors.plum} />
         <Rect x="188" y="126" width="38" height="33" rx="11" fill={colors.plum} />
         <Circle cx="183" cy="121" r="4.5" fill="#FFFFFF" />
-        <Path d="M113 100h34" stroke={colors.plum} strokeWidth="4" strokeLinecap="round" />
-        <Path
-          d="M61 132c-18-7-23 14-8 16"
-          fill="none"
-          stroke={colors.accent}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
+      </OnboardingBackdrop>
 
-        <Circle
-          cx="130"
-          cy="64"
-          r="25"
-          fill={colors.surface}
-          stroke={colors.accent}
-          strokeWidth="3"
-        />
-        <SvgText
-          x="130"
-          y="74"
-          fontSize="28"
-          fontWeight="700"
-          fill={colors.accent}
-          textAnchor="middle"
+      {/* Lucide piggy centered on the lavender disc. */}
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          left: Math.round((size - pigSize) / 2),
+          top: Math.round(height / 2 - pigSize / 2),
+          width: pigSize,
+          height: pigSize,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <PiggyBank size={pigSize} color={colors.accent} strokeWidth={1.8} />
+      </View>
+
+      {/* Peso coin dropping into the piggy. */}
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          {
+            position: "absolute",
+            left: Math.round((size - coinSize) / 2),
+            top: Math.round(height / 2 - pigSize / 2 - coinSize - size * 0.05),
+            width: coinSize,
+            height: coinSize,
+            borderRadius: coinSize / 2,
+            backgroundColor: colors.accent,
+            borderWidth: 2,
+            borderColor: colors.surface,
+            alignItems: "center",
+            justifyContent: "center",
+          },
+          coinStyle,
+        ]}
+      >
+        <Text
+          style={{
+            fontFamily: RBC_FONT_FAMILIES.bold,
+            fontSize: Math.round(coinSize * 0.55),
+            color: "#FFFFFF",
+          }}
         >
           ₱
-        </SvgText>
-      </OnboardingBackdrop>
+        </Text>
+      </Animated.View>
+
+      {/* Target badge, top-right of the disc. */}
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          left: Math.round(size * 0.68),
+          top: Math.round(height * 0.16),
+          width: badgeSize,
+          height: badgeSize,
+          borderRadius: badgeSize / 2,
+          backgroundColor: colors.surface,
+          borderWidth: 2,
+          borderColor: colors.accent,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Target size={Math.round(badgeSize * 0.55)} color={colors.accent} strokeWidth={2.2} />
+      </View>
     </Animated.View>
   );
 }

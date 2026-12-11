@@ -46,7 +46,7 @@ export function createDefaultUserPreferences(): UserPreferences {
     role: null,
     preferredName: null,
     preferredBudgetPeriod: "monthly",
-    appearance: "system",
+    appearance: "light",
     hideBalances: false,
     hapticsEnabled: true,
     motionPreference: "system",

@@ -120,8 +120,36 @@ test("version 2 profiles migrate with an eligible, persistent tutorial state", a
   const preferences = await repository.load();
   assert.equal(preferences.tutorialCompleted, false);
   assert.equal(preferences.tutorialDismissed, false);
+  assert.equal(preferences.appearance, "system");
   assert.equal(shouldAutomaticallyStartTutorial(preferences), true);
   assert.equal(JSON.parse(storage.values.get(USER_PREFERENCES_STORAGE_KEY)).version, 3);
+});
+
+test("fresh installations default to light appearance while saved appearance is preserved", async () => {
+  assert.equal(createDefaultUserPreferences().appearance, "light");
+
+  const storage = createMemoryStorage();
+  const repository = createUserPreferencesRepository(storage);
+  assert.equal((await repository.load()).appearance, "light");
+
+  await repository.save({
+    ...createDefaultUserPreferences(),
+    onboardingComplete: true,
+    role: "teacher",
+    appearance: "dark",
+  });
+  assert.equal((await repository.load()).appearance, "dark");
+
+  storage.values.set(
+    USER_PREFERENCES_STORAGE_KEY,
+    JSON.stringify({
+      ...createDefaultUserPreferences(),
+      onboardingComplete: true,
+      role: "student",
+      appearance: "system",
+    })
+  );
+  assert.equal((await repository.load()).appearance, "system");
 });
 
 test("dismissal and completion persist while replay starts from the first step", async () => {
@@ -201,7 +229,7 @@ test("starting funds can be acknowledged once and invalid stored data falls back
     const invalidPreferences = await repository.load();
     assert.equal(invalidPreferences.onboardingComplete, false);
     assert.equal(invalidPreferences.role, null);
-    assert.equal(invalidPreferences.appearance, "system");
+    assert.equal(invalidPreferences.appearance, "light");
   } finally {
     console.warn = originalWarn;
   }

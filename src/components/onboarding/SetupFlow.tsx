@@ -31,6 +31,17 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
+import Animated, {
+  Easing,
+  FadeIn,
+  FadeInDown,
+  interpolateColor,
+  SlideInLeft,
+  SlideInRight,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useThemeColor } from "heroui-native";
 import { Uniwind } from "uniwind";
@@ -60,21 +71,25 @@ import { parseAmountStringToCentavos } from "@/utils/currency";
 
 const INTRO_PAGES = [
   {
-    title: "Every peso counts",
-    description: "Track the money coming in and the everyday expenses going out. Participation is voluntary and your budget stays private on this device.",
+    title: "Know your money",
+    description:
+      "Track the money coming in and the everyday expenses going out. Participation is voluntary and your budget stays private on this device.",
     Illustration: OnboardingWalletIllustration,
   },
   {
-    title: "Stay in control",
+    title: "Spend smarter",
     description: "See how your spending fits your budget, one day at a time.",
     Illustration: OnboardingBudgetIllustration,
   },
   {
-    title: "Make your goals happen",
+    title: "Reach your goals",
     description: "Build savings habits and make progress toward what matters to you.",
     Illustration: OnboardingGoalsIllustration,
   },
 ] as const;
+
+/** Cooldown that keeps rapid taps/swipes from skipping onboarding steps. */
+const TRANSITION_COOLDOWN_MS = 360;
 
 const ROLE_OPTIONS: {
   value: UserRole;
@@ -142,9 +157,56 @@ export function SetupFlow(): JSX.Element {
   const [saveError, setSaveError] = useState<string | null>(null);
   const { effectiveReducedMotion } = useMotionPreference();
 
-  const changeIntroPage = useCallback((nextPage: number) => {
-    setIntroPage(Math.max(0, Math.min(INTRO_PAGES.length - 1, nextPage)));
-  }, []);
+  const [introDirection, setIntroDirection] = useState(1);
+  const [transitionLocked, setTransitionLocked] = useState(false);
+
+  useEffect(() => {
+    if (!transitionLocked) {
+      return;
+    }
+    const timer = setTimeout(() => setTransitionLocked(false), TRANSITION_COOLDOWN_MS);
+    return () => clearTimeout(timer);
+  }, [transitionLocked]);
+
+  /** Runs one navigation step; repeats inside the cooldown are ignored. */
+  const navigate = useCallback(
+    (mutate: () => void) => {
+      if (transitionLocked) {
+        return;
+      }
+      mutate();
+      setTransitionLocked(true);
+    },
+    [transitionLocked]
+  );
+
+  const changeIntroPage = useCallback(
+    (nextPage: number) => {
+      const clamped = Math.max(0, Math.min(INTRO_PAGES.length - 1, nextPage));
+      if (clamped === introPage) {
+        return;
+      }
+      const direction = clamped > introPage ? 1 : -1;
+      navigate(() => {
+        setIntroDirection(direction);
+        setIntroPage(clamped);
+      });
+    },
+    [introPage, navigate]
+  );
+
+  const changeStage = useCallback(
+    (nextStage: SetupStage, resetIntroPage = false) => {
+      navigate(() => {
+        setStage(nextStage);
+        if (resetIntroPage) {
+          setIntroDirection(-1);
+          setIntroPage(0);
+        }
+      });
+    },
+    [navigate]
+  );
 
   const panResponder = useMemo(
     () =>
@@ -163,13 +225,17 @@ export function SetupFlow(): JSX.Element {
   );
 
   const goBack = useCallback(() => {
+    if (transitionLocked) {
+      // Swallow back presses while a transition is in flight so a rapid
+      // double-back cannot skip an onboarding step.
+      return true;
+    }
     if (stage === "preferences") {
-      setStage("profile");
+      changeStage("profile");
       return true;
     }
     if (stage === "profile") {
-      setStage("introduction");
-      changeIntroPage(0);
+      changeStage("introduction", true);
       return true;
     }
     if (introPage > 0) {
@@ -177,7 +243,7 @@ export function SetupFlow(): JSX.Element {
       return true;
     }
     return false;
-  }, [changeIntroPage, introPage, stage]);
+  }, [changeIntroPage, changeStage, introPage, stage, transitionLocked]);
 
   const handleBack = useCallback(() => {
     goBack();
@@ -234,10 +300,7 @@ export function SetupFlow(): JSX.Element {
     );
 
     return (
-      <SafeAreaView
-        edges={["top", "bottom"]}
-        style={{ flex: 1, backgroundColor }}
-      >
+      <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor }}>
         <View style={{ flex: 1, minHeight: 0, paddingHorizontal: 16 }}>
           <View
             style={{
@@ -277,14 +340,14 @@ export function SetupFlow(): JSX.Element {
               </View>
             )}
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <ProgressIndicators page={introPage} />
+              <ProgressIndicators page={introPage} reducedMotion={effectiveReducedMotion} />
               <RbcButton
                 label="Skip"
                 variant="ghost"
                 size="sm"
                 onPress={() => {
                   void triggerLightHaptic();
-                  setStage("profile");
+                  changeStage("profile");
                 }}
               />
             </View>
@@ -301,7 +364,15 @@ export function SetupFlow(): JSX.Element {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <View
+            <Animated.View
+              key={introPage}
+              entering={
+                effectiveReducedMotion
+                  ? undefined
+                  : introDirection >= 0
+                    ? SlideInRight.duration(340).easing(Easing.out(Easing.cubic))
+                    : SlideInLeft.duration(340).easing(Easing.out(Easing.cubic))
+              }
               style={{
                 width: "100%",
                 alignItems: "center",
@@ -310,18 +381,36 @@ export function SetupFlow(): JSX.Element {
               }}
               {...panResponder.panHandlers}
             >
-              <AnimatedIllustrationBoundary
-                key={page.title}
-                size={illustrationSize}
-                title={page.title}
-                Illustration={Illustration}
-                autoPlay={!effectiveReducedMotion}
-              />
+              <Animated.View entering={effectiveReducedMotion ? undefined : FadeIn.duration(360)}>
+                <AnimatedIllustrationBoundary
+                  key={page.title}
+                  size={illustrationSize}
+                  title={page.title}
+                  Illustration={Illustration}
+                  autoPlay={!effectiveReducedMotion}
+                />
+              </Animated.View>
               <View style={{ width: "100%", alignItems: "center", gap: 8, paddingHorizontal: 8 }}>
-                <TextBlockTitle>{page.title}</TextBlockTitle>
-                <TextBlockBody>{page.description}</TextBlockBody>
+                <Animated.View
+                  entering={
+                    effectiveReducedMotion
+                      ? undefined
+                      : FadeInDown.duration(320).delay(80).easing(Easing.out(Easing.cubic))
+                  }
+                >
+                  <TextBlockTitle>{page.title}</TextBlockTitle>
+                </Animated.View>
+                <Animated.View
+                  entering={
+                    effectiveReducedMotion
+                      ? undefined
+                      : FadeInDown.duration(320).delay(160).easing(Easing.out(Easing.cubic))
+                  }
+                >
+                  <TextBlockBody>{page.description}</TextBlockBody>
+                </Animated.View>
               </View>
-            </View>
+            </Animated.View>
           </ScrollView>
 
           <View style={{ gap: 8, paddingTop: 12, paddingBottom: 8 }}>
@@ -344,7 +433,7 @@ export function SetupFlow(): JSX.Element {
                 fullWidth
                 onPress={() => {
                   void triggerLightHaptic();
-                  setStage("profile");
+                  changeStage("profile");
                 }}
               />
             )}
@@ -357,11 +446,12 @@ export function SetupFlow(): JSX.Element {
   if (stage === "profile") {
     return (
       <SetupPage
+        key="profile"
         title="A little about you"
         subtitle="Your role helps suggest relevant categories. It never limits access."
         onBack={handleBack}
         continueDisabled={!role}
-        onContinue={() => setStage("preferences")}
+        onContinue={() => changeStage("preferences")}
       >
         <View
           accessibilityRole="radiogroup"
@@ -450,6 +540,7 @@ export function SetupFlow(): JSX.Element {
 
   return (
     <SetupPage
+      key="preferences"
       title="Make it yours"
       subtitle="You can change these preferences later."
       onBack={handleBack}
@@ -473,11 +564,7 @@ export function SetupFlow(): JSX.Element {
     >
       <View className="gap-2">
         <TextBlockLabel>Budget period</TextBlockLabel>
-        <RbcSegmentedControl
-          options={PERIOD_OPTIONS}
-          value={period}
-          onValueChange={setPeriod}
-        />
+        <RbcSegmentedControl options={PERIOD_OPTIONS} value={period} onValueChange={setPeriod} />
       </View>
 
       <View className="gap-2">
@@ -528,87 +615,94 @@ function SetupPage({
   const foregroundColor = useThemeColor("foreground");
   const backgroundColor = useThemeColor("background");
   const borderColor = useThemeColor("border");
+  const { effectiveReducedMotion } = useMotionPreference();
 
   return (
-    <SafeAreaView
-      edges={["top", "bottom"]}
-      style={{ flex: 1, backgroundColor }}
+    <Animated.View
+      style={{ flex: 1 }}
+      entering={
+        effectiveReducedMotion
+          ? undefined
+          : FadeInDown.duration(300).easing(Easing.out(Easing.cubic))
+      }
     >
-      <KeyboardAvoidingView
-        style={{ flex: 1, minHeight: 0 }}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-      >
-        <View
-          style={{
-            minHeight: 56,
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 12,
-            paddingHorizontal: 16,
-            paddingVertical: 4,
-          }}
-        >
-          <RbcIconButton
-            icon={<ArrowLeft size={20} color={foregroundColor} />}
-            accessibilityLabel="Go back"
-            onPress={onBack}
-            size="sm"
-          />
-          <View style={{ flex: 1 }}>
-            <TextBlockTitle align="left">{title}</TextBlockTitle>
-          </View>
-        </View>
-        <ScrollView
+      <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor }}>
+        <KeyboardAvoidingView
           style={{ flex: 1, minHeight: 0 }}
-          contentContainerStyle={{
-            flexGrow: 1,
-            gap: 20,
-            paddingHorizontal: 16,
-            paddingTop: 16,
-            paddingBottom: 24,
-          }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
-          <TextBlockBody align="left">{subtitle}</TextBlockBody>
-          {children}
-        </ScrollView>
-        {footer ? (
           <View
             style={{
+              minHeight: 56,
+              flexDirection: "row",
+              alignItems: "center",
               gap: 12,
-              borderTopWidth: 1,
-              borderTopColor: borderColor,
               paddingHorizontal: 16,
-              paddingTop: 12,
-              paddingBottom: 12,
+              paddingVertical: 4,
             }}
           >
-            {footer}
-          </View>
-        ) : null}
-        {!footer ? (
-          <View
-            style={{
-              borderTopWidth: 1,
-              borderTopColor: borderColor,
-              paddingHorizontal: 16,
-              paddingTop: 12,
-              paddingBottom: 12,
-            }}
-          >
-            <RbcButton
-              label="Continue"
-              variant="primary"
-              size="lg"
-              fullWidth
-              isDisabled={!onContinue || continueDisabled}
-              onPress={onContinue}
+            <RbcIconButton
+              icon={<ArrowLeft size={20} color={foregroundColor} />}
+              accessibilityLabel="Go back"
+              onPress={onBack}
+              size="sm"
             />
+            <View style={{ flex: 1 }}>
+              <TextBlockTitle align="left">{title}</TextBlockTitle>
+            </View>
           </View>
-        ) : null}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+          <ScrollView
+            style={{ flex: 1, minHeight: 0 }}
+            contentContainerStyle={{
+              flexGrow: 1,
+              gap: 20,
+              paddingHorizontal: 16,
+              paddingTop: 16,
+              paddingBottom: 24,
+            }}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
+            <TextBlockBody align="left">{subtitle}</TextBlockBody>
+            {children}
+          </ScrollView>
+          {footer ? (
+            <View
+              style={{
+                gap: 12,
+                borderTopWidth: 1,
+                borderTopColor: borderColor,
+                paddingHorizontal: 16,
+                paddingTop: 12,
+                paddingBottom: 12,
+              }}
+            >
+              {footer}
+            </View>
+          ) : null}
+          {!footer ? (
+            <View
+              style={{
+                borderTopWidth: 1,
+                borderTopColor: borderColor,
+                paddingHorizontal: 16,
+                paddingTop: 12,
+                paddingBottom: 12,
+              }}
+            >
+              <RbcButton
+                label="Continue"
+                variant="primary"
+                size="lg"
+                fullWidth
+                isDisabled={!onContinue || continueDisabled}
+                onPress={onContinue}
+              />
+            </View>
+          ) : null}
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </Animated.View>
   );
 }
 
@@ -657,15 +751,11 @@ class IllustrationErrorBoundary extends Component<
 }
 
 function StaticIllustration({ size, title }: { size: number; title: string }): JSX.Element {
-  const [accentColor, surfaceColor, borderColor] = useThemeColor([
-    "accent",
-    "surface",
-    "border",
-  ]);
+  const [accentColor, surfaceColor, borderColor] = useThemeColor(["accent", "surface", "border"]);
   const Icon =
-    title === "Every peso counts"
+    title === "Know your money"
       ? WalletCards
-      : title === "Stay in control"
+      : title === "Spend smarter"
         ? ChartNoAxesCombined
         : PiggyBank;
   const height = Math.round((size * 240) / 280);
@@ -702,9 +792,43 @@ function StaticIllustration({ size, title }: { size: number; title: string }): J
   );
 }
 
-function ProgressIndicators({ page }: { page: number }): JSX.Element {
+function ProgressDot({
+  active,
+  reducedMotion,
+}: {
+  active: boolean;
+  reducedMotion: boolean;
+}): JSX.Element {
   const [accentColor, borderColor] = useThemeColor(["accent", "border"]);
+  const progress = useSharedValue(active ? 1 : 0);
 
+  useEffect(() => {
+    if (reducedMotion) {
+      progress.value = active ? 1 : 0;
+      return;
+    }
+    progress.value = withSpring(active ? 1 : 0, {
+      damping: 18,
+      stiffness: 220,
+      mass: 0.7,
+    });
+  }, [active, progress, reducedMotion]);
+
+  const dotStyle = useAnimatedStyle(() => ({
+    width: 6 + progress.value * 14,
+    backgroundColor: interpolateColor(progress.value, [0, 1], [borderColor, accentColor]),
+  }));
+
+  return <Animated.View style={[{ height: 6, borderRadius: 3 }, dotStyle]} />;
+}
+
+function ProgressIndicators({
+  page,
+  reducedMotion,
+}: {
+  page: number;
+  reducedMotion: boolean;
+}): JSX.Element {
   return (
     <View
       accessibilityRole="progressbar"
@@ -713,15 +837,7 @@ function ProgressIndicators({ page }: { page: number }): JSX.Element {
       style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
     >
       {INTRO_PAGES.map((intro, index) => (
-        <View
-          key={intro.title}
-          style={{
-            width: index === page ? 20 : 6,
-            height: 6,
-            borderRadius: 3,
-            backgroundColor: index === page ? accentColor : borderColor,
-          }}
-        />
+        <ProgressDot key={intro.title} active={index === page} reducedMotion={reducedMotion} />
       ))}
     </View>
   );
