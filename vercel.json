@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci --prefix apps/web --include=dev",
-  "buildCommand": "EXPO_PUBLIC_RBC_TECHNICAL_ROUTES=0 npm --prefix apps/web run build",
+  "installCommand": "cd apps/web && npm ci --include=dev",
+  "buildCommand": "cd apps/web && EXPO_PUBLIC_RBC_TECHNICAL_ROUTES=0 npm run build",
   "outputDirectory": "apps/web/dist",
   "cleanUrls": false,
   "rewrites": [
