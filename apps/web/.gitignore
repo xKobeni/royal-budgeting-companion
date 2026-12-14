@@ -1,0 +1,8 @@
+.expo/
+dist/
+node_modules/
+test-results/
+playwright-report/
+uniwind-types.d.ts
+expo-env.d.ts
+artifacts/

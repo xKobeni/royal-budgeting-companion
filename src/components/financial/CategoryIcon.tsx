@@ -70,14 +70,12 @@ import { View } from "react-native";
 import { useCSSVariable } from "uniwind";
 
 import { RBC_DIMENSIONS } from "@/theme/tokens";
-import {
-  resolveRbcCategoryIcon,
-  type RbcCategoryIconName,
-} from "@/utils/categoryIcons";
+import { resolveRbcCategoryIcon, type RbcCategoryIconName } from "@/utils/categoryIcons";
+
+import type { RbcCategoryTone } from "../../../packages/shared/src/icons.ts";
 
 export type { RbcCategoryIconName } from "@/utils/categoryIcons";
-
-export type RbcCategoryTone = "green" | "orange" | "blue" | "pink" | "gray" | "purple";
+export type { RbcCategoryTone } from "../../../packages/shared/src/icons.ts";
 
 export interface CategoryIconProps {
   icon: RbcCategoryIconName;
@@ -180,8 +178,7 @@ export function CategoryIcon({
   const iconColor = typeof rawColor === "string" ? rawColor : "#9D009D";
   const IconComponent = ICON_COMPONENTS[resolveRbcCategoryIcon(icon)];
 
-  const boxSize =
-    size === "sm" ? 34 : size === "lg" ? 48 : RBC_DIMENSIONS.categoryBadgeSize;
+  const boxSize = size === "sm" ? 34 : size === "lg" ? 48 : RBC_DIMENSIONS.categoryBadgeSize;
   const iconSize = size === "sm" ? 16 : size === "lg" ? 22 : 19;
 
   return (

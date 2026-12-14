@@ -1,0 +1,204 @@
+/* Android balance header, compact action tiles and ledger rows. */
+.rbc-home,
+.rbc-activity {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 64px;
+}
+.rbc-financial-stack {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.rbc-financial-line,
+.rbc-financial-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rbc-financial-pair > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.rbc-financial-line strong,
+.rbc-activity p {
+  overflow-wrap: anywhere;
+}
+.rbc-home small {
+  color: var(--subtle);
+}
+.rbc-balance {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--header-gradient);
+  color: white;
+}
+.rbc-balance h2,
+.rbc-balance dt {
+  margin: 0;
+  color: #ffffffe0;
+  font-size: 12px;
+  line-height: 16px;
+}
+.rbc-balance-total {
+  display: block;
+  font-family: PlusJakartaSans_700Bold, sans-serif;
+  font-size: 34px;
+  overflow-wrap: anywhere;
+}
+.rbc-balance dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0 0;
+}
+.rbc-balance dl > div:nth-child(2) {
+  border-inline: 1px solid #ffffff33;
+  padding-inline: 8px;
+}
+.rbc-balance dl > div:last-child {
+  padding-left: 8px;
+  text-align: right;
+}
+.rbc-balance dd {
+  margin: 2px 0 0;
+  font-family: PlusJakartaSans_700Bold, sans-serif;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.rbc-home-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(5px, 2vw, 12px);
+}
+.rbc-home-actions button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 82px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+}
+.rbc-financial-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--lavender);
+  color: var(--purple);
+}
+.rbc-home-actions .rbc-financial-icon {
+  width: min(50px, 100%);
+  height: 50px;
+  border-radius: 16px;
+}
+.rbc-financial-icon[data-tone="green"] {
+  background: var(--rbc-cat-green-bg);
+  color: var(--rbc-cat-green-fg);
+}
+.rbc-financial-icon[data-tone="pink"] {
+  background: var(--rbc-cat-pink-bg);
+  color: var(--rbc-cat-pink-fg);
+}
+.rbc-financial-icon[data-tone="blue"] {
+  background: var(--rbc-cat-blue-bg);
+  color: var(--rbc-cat-blue-fg);
+}
+.rbc-financial-icon[data-tone="orange"] {
+  background: var(--rbc-cat-orange-bg);
+  color: var(--rbc-cat-orange-fg);
+}
+.rbc-financial-icon[data-tone="gray"] {
+  background: var(--rbc-cat-gray-bg);
+  color: var(--rbc-cat-gray-fg);
+}
+.rbc-summary-amount {
+  display: block;
+  font-size: 20px;
+}
+.rbc-transaction-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  font-size: 14px;
+}
+.rbc-transaction-row[aria-expanded="true"] {
+  border-color: var(--purple);
+}
+.rbc-transaction-copy > * {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rbc-transaction-copy small {
+  margin-top: 2px;
+  color: var(--subtle);
+  font-size: 12px;
+}
+.rbc-transaction-amount {
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.rbc-transaction-amount[data-kind="income"] {
+  color: var(--income);
+}
+.rbc-transaction-amount[data-kind="expense"] {
+  color: var(--expense);
+}
+.rbc-quick-add {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  z-index: 4;
+  right: max(16px, calc((100vw - 760px) / 2 + 16px), env(safe-area-inset-right));
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #b51cb7, #760076);
+  box-shadow: 0 4px 12px #3e004b45;
+  color: white;
+}
+.rbc-transaction-form-amount {
+  position: relative;
+}
+.rbc-transaction-form-amount input {
+  padding-left: 38px;
+  font-size: 20px;
+}
+.rbc-transaction-form-amount > span {
+  position: absolute;
+  left: 16px;
+  bottom: 11px;
+  color: var(--subtle);
+  font-size: 20px;
+  pointer-events: none;
+}
+.rbc-note-toggle {
+  justify-self: start;
+}
+.rbc-financial-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

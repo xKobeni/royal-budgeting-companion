@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Royal Budgeting Companion",
+  "short_name": "RBC",
+  "description": "Local-first budgeting and bookkeeping for the school community.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#9D009D",
+  "background_color": "#FAF8FB",
+  "icons": [
+    { "src": "/icons/rbc-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/rbc-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/rbc-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

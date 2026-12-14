@@ -1,0 +1,3568 @@
+[
+  {
+    "label": "empty",
+    "backup": {
+      "application": "com.rbc.royalbudgetingcompanion",
+      "formatVersion": 1,
+      "schemaVersion": 3,
+      "exportedAt": "2026-12-12T12:00:00.000Z",
+      "preferences": {
+        "version": 3,
+        "onboardingComplete": false,
+        "role": null,
+        "preferredName": null,
+        "preferredBudgetPeriod": "monthly",
+        "appearance": "light",
+        "hideBalances": false,
+        "hapticsEnabled": true,
+        "motionPreference": "system",
+        "tutorialCompleted": false,
+        "tutorialDismissed": false,
+        "pendingStartingBalance": null
+      },
+      "data": {
+        "userProfiles": [],
+        "categories": [],
+        "savingsGoals": [],
+        "transactions": [],
+        "budgets": [],
+        "appMetadata": []
+      }
+    },
+    "summary": {
+      "openingBalanceCentavos": 0,
+      "incomeCentavos": 0,
+      "expenseCentavos": 0,
+      "savingsContributionsCentavos": 0,
+      "savingsWithdrawalsCentavos": 0,
+      "savingsBalanceCentavos": 0,
+      "availableBalanceCentavos": 0,
+      "totalFundsCentavos": 0
+    },
+    "analytics": {
+      "analytics": {
+        "period": "monthly",
+        "range": {
+          "startDate": "2026-12-01",
+          "endDateExclusive": "2027-01-01"
+        },
+        "previousRange": {
+          "startDate": "2026-11-01",
+          "endDateExclusive": "2026-12-01"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2026-12-01",
+            "label": "1",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-02",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-03",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-04",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-05",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-06",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-07",
+            "label": "7",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-08",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-09",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-10",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-11",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-12",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-13",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-14",
+            "label": "14",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-15",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-16",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-17",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-18",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-19",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-20",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-21",
+            "label": "21",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-22",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-23",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-24",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-25",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-26",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-27",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-28",
+            "label": "28",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-29",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-30",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-31",
+            "label": "",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [],
+      "savingsGoals": [],
+      "insights": []
+    }
+  },
+  {
+    "label": "opening-once",
+    "backup": {
+      "application": "com.rbc.royalbudgetingcompanion",
+      "formatVersion": 1,
+      "schemaVersion": 3,
+      "exportedAt": "2026-12-12T12:00:00.000Z",
+      "preferences": {
+        "version": 3,
+        "onboardingComplete": true,
+        "role": "student",
+        "preferredName": "Synthetic",
+        "preferredBudgetPeriod": "monthly",
+        "appearance": "light",
+        "hideBalances": false,
+        "hapticsEnabled": true,
+        "motionPreference": "system",
+        "tutorialCompleted": false,
+        "tutorialDismissed": false,
+        "pendingStartingBalance": {
+          "sourceId": "rbc-initial-balance-v1",
+          "centavos": 100000,
+          "imported": true
+        }
+      },
+      "data": {
+        "userProfiles": [
+          {
+            "id": "local",
+            "role": "student",
+            "preferredName": "Synthetic",
+            "currency": "PHP",
+            "preferredPeriod": "monthly",
+            "appearance": "light",
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "categories": [
+          {
+            "id": "expense_food",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Food & drinks",
+            "icon": "utensils",
+            "tone": "orange",
+            "expenseClassification": "needs",
+            "sortOrder": 1,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_health",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Health & care",
+            "icon": "heart",
+            "tone": "pink",
+            "expenseClassification": "needs",
+            "sortOrder": 7,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_household",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Household",
+            "icon": "home",
+            "tone": "gray",
+            "expenseClassification": "needs",
+            "sortOrder": 5,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_mobile",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Mobile & data",
+            "icon": "smartphone",
+            "tone": "pink",
+            "expenseClassification": "wants",
+            "sortOrder": 4,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_other",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Other expense",
+            "icon": "receipt",
+            "tone": "gray",
+            "expenseClassification": "other",
+            "sortOrder": 8,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_school",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "School & learning",
+            "icon": "book",
+            "tone": "purple",
+            "expenseClassification": "needs",
+            "sortOrder": 3,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_shopping",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Shopping",
+            "icon": "shopping-bag",
+            "tone": "orange",
+            "expenseClassification": "wants",
+            "sortOrder": 6,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_transport",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Transport",
+            "icon": "bus",
+            "tone": "blue",
+            "expenseClassification": "needs",
+            "sortOrder": 2,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_allowance",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "expenseClassification": null,
+            "sortOrder": 1,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_gift",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Gift",
+            "icon": "heart",
+            "tone": "pink",
+            "expenseClassification": null,
+            "sortOrder": 3,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_other",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Other income",
+            "icon": "sparkles",
+            "tone": "purple",
+            "expenseClassification": null,
+            "sortOrder": 4,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_scholarship",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Scholarship",
+            "icon": "book",
+            "tone": "blue",
+            "expenseClassification": null,
+            "sortOrder": 2,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "savingsGoals": [],
+        "transactions": [
+          {
+            "id": "opening:rbc-initial-balance-v1",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": null,
+            "kind": "opening",
+            "amountCentavos": 100000,
+            "occurredOn": "2026-12-12",
+            "note": "Starting balance",
+            "sourceId": "rbc-initial-balance-v1",
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "budgets": [],
+        "appMetadata": []
+      }
+    },
+    "summary": {
+      "openingBalanceCentavos": 100000,
+      "incomeCentavos": 0,
+      "expenseCentavos": 0,
+      "savingsContributionsCentavos": 0,
+      "savingsWithdrawalsCentavos": 0,
+      "savingsBalanceCentavos": 0,
+      "availableBalanceCentavos": 100000,
+      "totalFundsCentavos": 100000
+    },
+    "analytics": {
+      "analytics": {
+        "period": "monthly",
+        "range": {
+          "startDate": "2026-12-01",
+          "endDateExclusive": "2027-01-01"
+        },
+        "previousRange": {
+          "startDate": "2026-11-01",
+          "endDateExclusive": "2026-12-01"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2026-12-01",
+            "label": "1",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-02",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-03",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-04",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-05",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-06",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-07",
+            "label": "7",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-08",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-09",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-10",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-11",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-12",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-13",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-14",
+            "label": "14",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-15",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-16",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-17",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-18",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-19",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-20",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-21",
+            "label": "21",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-22",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-23",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-24",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-25",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-26",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-27",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-28",
+            "label": "28",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-29",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-30",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-31",
+            "label": "",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [],
+      "savingsGoals": [],
+      "insights": []
+    }
+  },
+  {
+    "label": "duplicate-category",
+    "rejected": true
+  },
+  {
+    "label": "excess-withdrawal",
+    "rejected": true
+  },
+  {
+    "label": "delete-funded-contribution",
+    "rejected": true
+  },
+  {
+    "label": "delete-funded-goal",
+    "rejected": true
+  },
+  {
+    "label": "new-archived-category",
+    "rejected": true
+  },
+  {
+    "label": "duplicate-budget",
+    "rejected": true
+  },
+  {
+    "label": "revisions-and-savings",
+    "backup": {
+      "application": "com.rbc.royalbudgetingcompanion",
+      "formatVersion": 1,
+      "schemaVersion": 3,
+      "exportedAt": "2026-12-13T12:00:00.000Z",
+      "preferences": {
+        "version": 3,
+        "onboardingComplete": true,
+        "role": "student",
+        "preferredName": "Synthetic",
+        "preferredBudgetPeriod": "monthly",
+        "appearance": "light",
+        "hideBalances": false,
+        "hapticsEnabled": true,
+        "motionPreference": "system",
+        "tutorialCompleted": false,
+        "tutorialDismissed": false,
+        "pendingStartingBalance": {
+          "sourceId": "rbc-initial-balance-v1",
+          "centavos": 100000,
+          "imported": true
+        }
+      },
+      "data": {
+        "userProfiles": [
+          {
+            "id": "local",
+            "role": "student",
+            "preferredName": "Synthetic",
+            "currency": "PHP",
+            "preferredPeriod": "monthly",
+            "appearance": "light",
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "categories": [
+          {
+            "id": "category-mxkd4lc0-01anm6c3",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Renamed",
+            "icon": "book",
+            "tone": "blue",
+            "expenseClassification": "other",
+            "sortOrder": 0,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_food",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Food & drinks",
+            "icon": "utensils",
+            "tone": "orange",
+            "expenseClassification": "needs",
+            "sortOrder": 1,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_health",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Health & care",
+            "icon": "heart",
+            "tone": "pink",
+            "expenseClassification": "needs",
+            "sortOrder": 7,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_household",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Household",
+            "icon": "home",
+            "tone": "gray",
+            "expenseClassification": "needs",
+            "sortOrder": 5,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_mobile",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Mobile & data",
+            "icon": "smartphone",
+            "tone": "pink",
+            "expenseClassification": "wants",
+            "sortOrder": 4,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_other",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Other expense",
+            "icon": "receipt",
+            "tone": "gray",
+            "expenseClassification": "other",
+            "sortOrder": 8,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_school",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "School & learning",
+            "icon": "book",
+            "tone": "purple",
+            "expenseClassification": "needs",
+            "sortOrder": 3,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_shopping",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Shopping",
+            "icon": "shopping-bag",
+            "tone": "orange",
+            "expenseClassification": "wants",
+            "sortOrder": 6,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_transport",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Transport",
+            "icon": "bus",
+            "tone": "blue",
+            "expenseClassification": "needs",
+            "sortOrder": 2,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_allowance",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "expenseClassification": null,
+            "sortOrder": 1,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_gift",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Gift",
+            "icon": "heart",
+            "tone": "pink",
+            "expenseClassification": null,
+            "sortOrder": 3,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_other",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Other income",
+            "icon": "sparkles",
+            "tone": "purple",
+            "expenseClassification": null,
+            "sortOrder": 4,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_scholarship",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Scholarship",
+            "icon": "book",
+            "tone": "blue",
+            "expenseClassification": null,
+            "sortOrder": 2,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "savingsGoals": [
+          {
+            "id": "goal-mxkd4lc0-03vyuj0a",
+            "profileId": "local",
+            "name": "Fixture goal",
+            "targetCentavos": 20000,
+            "targetDate": "2027-01-01",
+            "icon": "piggy-bank",
+            "status": "active",
+            "hiddenAt": null,
+            "deletedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "opening:rbc-initial-balance-v1",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": null,
+            "kind": "opening",
+            "amountCentavos": 100000,
+            "occurredOn": "2026-12-12",
+            "note": "Starting balance",
+            "sourceId": "rbc-initial-balance-v1",
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-056mgpcd",
+            "profileId": "local",
+            "categoryId": "income_allowance",
+            "goalId": null,
+            "kind": "income",
+            "amountCentavos": 50050,
+            "occurredOn": "2026-12-12",
+            "note": "income",
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-06ha2voh",
+            "profileId": "local",
+            "categoryId": "category-mxkd4lc0-01anm6c3",
+            "goalId": null,
+            "kind": "expense",
+            "amountCentavos": 5050,
+            "occurredOn": "2026-12-12",
+            "note": "archived-reference",
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-07rxp20k",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": "goal-mxkd4lc0-03vyuj0a",
+            "kind": "contribution",
+            "amountCentavos": 25000,
+            "occurredOn": "2026-12-01",
+            "note": "backdated",
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-092lb8co",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": "goal-mxkd4lc0-03vyuj0a",
+            "kind": "withdrawal",
+            "amountCentavos": 5000,
+            "occurredOn": "2026-12-12",
+            "note": null,
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-0bnwjl0v",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": "goal-mxkd4lc0-03vyuj0a",
+            "kind": "withdrawal",
+            "amountCentavos": 1000,
+            "occurredOn": "2026-11-30",
+            "note": null,
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "budgets": [
+          {
+            "id": "budget-mxkd4lc0-0e97rxp2",
+            "profileId": "local",
+            "categoryId": "category-mxkd4lc0-01anm6c3",
+            "period": "monthly",
+            "limitCentavos": 12000,
+            "startsOn": "2026-12-12",
+            "endsOn": "2026-12-12",
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "budget-mxlskg00-0fjve415",
+            "profileId": "local",
+            "categoryId": "category-mxkd4lc0-01anm6c3",
+            "period": "monthly",
+            "limitCentavos": 15000,
+            "startsOn": "2026-12-13",
+            "endsOn": null,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "budget-mxlskg00-0guj0ad8",
+            "profileId": "local",
+            "categoryId": null,
+            "period": "daily",
+            "limitCentavos": 1000,
+            "startsOn": "2026-12-13",
+            "endsOn": null,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "budget-mxlskg00-0i56mgpc",
+            "profileId": "local",
+            "categoryId": null,
+            "period": "weekly",
+            "limitCentavos": 10000,
+            "startsOn": "2026-12-13",
+            "endsOn": null,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          }
+        ],
+        "appMetadata": []
+      }
+    },
+    "summary": {
+      "openingBalanceCentavos": 100000,
+      "incomeCentavos": 50050,
+      "expenseCentavos": 5050,
+      "savingsContributionsCentavos": 25000,
+      "savingsWithdrawalsCentavos": 6000,
+      "savingsBalanceCentavos": 19000,
+      "availableBalanceCentavos": 126000,
+      "totalFundsCentavos": 145000
+    },
+    "analytics": {
+      "analytics": {
+        "period": "monthly",
+        "range": {
+          "startDate": "2026-12-01",
+          "endDateExclusive": "2027-01-01"
+        },
+        "previousRange": {
+          "startDate": "2026-11-01",
+          "endDateExclusive": "2026-12-01"
+        },
+        "incomeCentavos": 50050,
+        "expenseCentavos": 5050,
+        "savingsContributionsCentavos": 25000,
+        "savingsWithdrawalsCentavos": 5000,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [
+          {
+            "id": "category-mxkd4lc0-01anm6c3",
+            "name": "Renamed",
+            "icon": "book",
+            "tone": "blue",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ],
+        "incomeSources": [
+          {
+            "id": "income_allowance",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "amountCentavos": 50050,
+            "percent": 100
+          }
+        ],
+        "spendingTrend": [
+          {
+            "date": "2026-12-01",
+            "label": "1",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-02",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-03",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-04",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-05",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-06",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-07",
+            "label": "7",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-08",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-09",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-10",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-11",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-12",
+            "label": "",
+            "expenseCentavos": 5050
+          },
+          {
+            "date": "2026-12-13",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-14",
+            "label": "14",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-15",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-16",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-17",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-18",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-19",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-20",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-21",
+            "label": "21",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-22",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-23",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-24",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-25",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-26",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-27",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-28",
+            "label": "28",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-29",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-30",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-31",
+            "label": "",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": [
+          {
+            "id": "other",
+            "name": "Other",
+            "icon": "receipt",
+            "tone": "gray",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ]
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0fjve415",
+          "period": "monthly",
+          "categoryId": "category-mxkd4lc0-01anm6c3",
+          "categoryName": "Renamed",
+          "limitCentavos": 15000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 5050,
+          "remainingCentavos": 9950,
+          "utilizationPercent": 34,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "highest-spending-category",
+          "title": "Your highest spending category",
+          "detail": "Renamed has the most recorded spending this period."
+        },
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        },
+        {
+          "id": "cash-flow",
+          "title": "Income and spending",
+          "detail": "Recorded income is at least as high as recorded spending this period."
+        },
+        {
+          "id": "responsible-spending",
+          "title": "Responsible spending tip",
+          "detail": "Review needs, wants and other expenses before the next spending period, and keep enough for essential costs."
+        },
+        {
+          "id": "realistic-savings",
+          "title": "Savings goal check",
+          "detail": "Review your contribution pace and adjust a goal only if its target still feels realistic for your current budget."
+        }
+      ]
+    }
+  },
+  {
+    "label": "daily:2026-12-12",
+    "analytics": {
+      "analytics": {
+        "period": "daily",
+        "range": {
+          "startDate": "2026-12-12",
+          "endDateExclusive": "2026-12-13"
+        },
+        "previousRange": {
+          "startDate": "2026-12-11",
+          "endDateExclusive": "2026-12-12"
+        },
+        "incomeCentavos": 50050,
+        "expenseCentavos": 5050,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 5000,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [
+          {
+            "id": "category-mxkd4lc0-01anm6c3",
+            "name": "Renamed",
+            "icon": "book",
+            "tone": "blue",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ],
+        "incomeSources": [
+          {
+            "id": "income_allowance",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "amountCentavos": 50050,
+            "percent": 100
+          }
+        ],
+        "spendingTrend": [
+          {
+            "date": "2026-12-12",
+            "label": "Dec 12",
+            "expenseCentavos": 5050
+          }
+        ],
+        "expenseClassifications": [
+          {
+            "id": "other",
+            "name": "Other",
+            "icon": "receipt",
+            "tone": "gray",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ]
+      },
+      "budgets": [],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "highest-spending-category",
+          "title": "Your highest spending category",
+          "detail": "Renamed has the most recorded spending this period."
+        },
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        },
+        {
+          "id": "cash-flow",
+          "title": "Income and spending",
+          "detail": "Recorded income is at least as high as recorded spending this period."
+        },
+        {
+          "id": "responsible-spending",
+          "title": "Responsible spending tip",
+          "detail": "Review needs, wants and other expenses before the next spending period, and keep enough for essential costs."
+        }
+      ]
+    }
+  },
+  {
+    "label": "daily:2026-12-13",
+    "analytics": {
+      "analytics": {
+        "period": "daily",
+        "range": {
+          "startDate": "2026-12-13",
+          "endDateExclusive": "2026-12-14"
+        },
+        "previousRange": {
+          "startDate": "2026-12-12",
+          "endDateExclusive": "2026-12-13"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 50050,
+        "previousExpenseCentavos": 5050,
+        "previousPeriodTransactionCount": 2,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2026-12-13",
+            "label": "Today",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0guj0ad8",
+          "period": "daily",
+          "categoryId": null,
+          "categoryName": null,
+          "limitCentavos": 1000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 0,
+          "remainingCentavos": 1000,
+          "utilizationPercent": 0,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "spending-decreased",
+          "title": "Spending decreased",
+          "detail": "Recorded expenses are lower than in the previous comparable period."
+        },
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        }
+      ]
+    }
+  },
+  {
+    "label": "daily:2027-01-01",
+    "analytics": {
+      "analytics": {
+        "period": "daily",
+        "range": {
+          "startDate": "2027-01-01",
+          "endDateExclusive": "2027-01-02"
+        },
+        "previousRange": {
+          "startDate": "2026-12-31",
+          "endDateExclusive": "2027-01-01"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2027-01-01",
+            "label": "Jan 1",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0guj0ad8",
+          "period": "daily",
+          "categoryId": null,
+          "categoryName": null,
+          "limitCentavos": 1000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 0,
+          "remainingCentavos": 1000,
+          "utilizationPercent": 0,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        }
+      ]
+    }
+  },
+  {
+    "label": "daily:2028-02-29",
+    "analytics": {
+      "analytics": {
+        "period": "daily",
+        "range": {
+          "startDate": "2028-02-29",
+          "endDateExclusive": "2028-03-01"
+        },
+        "previousRange": {
+          "startDate": "2028-02-28",
+          "endDateExclusive": "2028-02-29"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2028-02-29",
+            "label": "Feb 29",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0guj0ad8",
+          "period": "daily",
+          "categoryId": null,
+          "categoryName": null,
+          "limitCentavos": 1000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 0,
+          "remainingCentavos": 1000,
+          "utilizationPercent": 0,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        }
+      ]
+    }
+  },
+  {
+    "label": "weekly:2026-12-12",
+    "analytics": {
+      "analytics": {
+        "period": "weekly",
+        "range": {
+          "startDate": "2026-12-07",
+          "endDateExclusive": "2026-12-14"
+        },
+        "previousRange": {
+          "startDate": "2026-11-30",
+          "endDateExclusive": "2026-12-07"
+        },
+        "incomeCentavos": 50050,
+        "expenseCentavos": 5050,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 5000,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [
+          {
+            "id": "category-mxkd4lc0-01anm6c3",
+            "name": "Renamed",
+            "icon": "book",
+            "tone": "blue",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ],
+        "incomeSources": [
+          {
+            "id": "income_allowance",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "amountCentavos": 50050,
+            "percent": 100
+          }
+        ],
+        "spendingTrend": [
+          {
+            "date": "2026-12-07",
+            "label": "Mon",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-08",
+            "label": "Tue",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-09",
+            "label": "Wed",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-10",
+            "label": "Thu",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-11",
+            "label": "Fri",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-12",
+            "label": "Sat",
+            "expenseCentavos": 5050
+          },
+          {
+            "date": "2026-12-13",
+            "label": "Sun",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": [
+          {
+            "id": "other",
+            "name": "Other",
+            "icon": "receipt",
+            "tone": "gray",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ]
+      },
+      "budgets": [],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "highest-spending-category",
+          "title": "Your highest spending category",
+          "detail": "Renamed has the most recorded spending this period."
+        },
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        },
+        {
+          "id": "cash-flow",
+          "title": "Income and spending",
+          "detail": "Recorded income is at least as high as recorded spending this period."
+        },
+        {
+          "id": "responsible-spending",
+          "title": "Responsible spending tip",
+          "detail": "Review needs, wants and other expenses before the next spending period, and keep enough for essential costs."
+        }
+      ]
+    }
+  },
+  {
+    "label": "weekly:2026-12-13",
+    "analytics": {
+      "analytics": {
+        "period": "weekly",
+        "range": {
+          "startDate": "2026-12-07",
+          "endDateExclusive": "2026-12-14"
+        },
+        "previousRange": {
+          "startDate": "2026-11-30",
+          "endDateExclusive": "2026-12-07"
+        },
+        "incomeCentavos": 50050,
+        "expenseCentavos": 5050,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 5000,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [
+          {
+            "id": "category-mxkd4lc0-01anm6c3",
+            "name": "Renamed",
+            "icon": "book",
+            "tone": "blue",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ],
+        "incomeSources": [
+          {
+            "id": "income_allowance",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "amountCentavos": 50050,
+            "percent": 100
+          }
+        ],
+        "spendingTrend": [
+          {
+            "date": "2026-12-07",
+            "label": "Mon",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-08",
+            "label": "Tue",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-09",
+            "label": "Wed",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-10",
+            "label": "Thu",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-11",
+            "label": "Fri",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-12",
+            "label": "Sat",
+            "expenseCentavos": 5050
+          },
+          {
+            "date": "2026-12-13",
+            "label": "Sun",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": [
+          {
+            "id": "other",
+            "name": "Other",
+            "icon": "receipt",
+            "tone": "gray",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ]
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0i56mgpc",
+          "period": "weekly",
+          "categoryId": null,
+          "categoryName": null,
+          "limitCentavos": 10000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 5050,
+          "remainingCentavos": 4950,
+          "utilizationPercent": 51,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "highest-spending-category",
+          "title": "Your highest spending category",
+          "detail": "Renamed has the most recorded spending this period."
+        },
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        },
+        {
+          "id": "cash-flow",
+          "title": "Income and spending",
+          "detail": "Recorded income is at least as high as recorded spending this period."
+        },
+        {
+          "id": "responsible-spending",
+          "title": "Responsible spending tip",
+          "detail": "Review needs, wants and other expenses before the next spending period, and keep enough for essential costs."
+        }
+      ]
+    }
+  },
+  {
+    "label": "weekly:2027-01-01",
+    "analytics": {
+      "analytics": {
+        "period": "weekly",
+        "range": {
+          "startDate": "2026-12-28",
+          "endDateExclusive": "2027-01-04"
+        },
+        "previousRange": {
+          "startDate": "2026-12-21",
+          "endDateExclusive": "2026-12-28"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2026-12-28",
+            "label": "Mon",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-29",
+            "label": "Tue",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-30",
+            "label": "Wed",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-31",
+            "label": "Thu",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-01",
+            "label": "Fri",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-02",
+            "label": "Sat",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-03",
+            "label": "Sun",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0i56mgpc",
+          "period": "weekly",
+          "categoryId": null,
+          "categoryName": null,
+          "limitCentavos": 10000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 0,
+          "remainingCentavos": 10000,
+          "utilizationPercent": 0,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        }
+      ]
+    }
+  },
+  {
+    "label": "weekly:2028-02-29",
+    "analytics": {
+      "analytics": {
+        "period": "weekly",
+        "range": {
+          "startDate": "2028-02-28",
+          "endDateExclusive": "2028-03-06"
+        },
+        "previousRange": {
+          "startDate": "2028-02-21",
+          "endDateExclusive": "2028-02-28"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2028-02-28",
+            "label": "Mon",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-29",
+            "label": "Tue",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-03-01",
+            "label": "Wed",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-03-02",
+            "label": "Thu",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-03-03",
+            "label": "Fri",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-03-04",
+            "label": "Sat",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-03-05",
+            "label": "Sun",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0i56mgpc",
+          "period": "weekly",
+          "categoryId": null,
+          "categoryName": null,
+          "limitCentavos": 10000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 0,
+          "remainingCentavos": 10000,
+          "utilizationPercent": 0,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        }
+      ]
+    }
+  },
+  {
+    "label": "monthly:2026-12-12",
+    "analytics": {
+      "analytics": {
+        "period": "monthly",
+        "range": {
+          "startDate": "2026-12-01",
+          "endDateExclusive": "2027-01-01"
+        },
+        "previousRange": {
+          "startDate": "2026-11-01",
+          "endDateExclusive": "2026-12-01"
+        },
+        "incomeCentavos": 50050,
+        "expenseCentavos": 5050,
+        "savingsContributionsCentavos": 25000,
+        "savingsWithdrawalsCentavos": 5000,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [
+          {
+            "id": "category-mxkd4lc0-01anm6c3",
+            "name": "Renamed",
+            "icon": "book",
+            "tone": "blue",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ],
+        "incomeSources": [
+          {
+            "id": "income_allowance",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "amountCentavos": 50050,
+            "percent": 100
+          }
+        ],
+        "spendingTrend": [
+          {
+            "date": "2026-12-01",
+            "label": "1",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-02",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-03",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-04",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-05",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-06",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-07",
+            "label": "7",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-08",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-09",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-10",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-11",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-12",
+            "label": "",
+            "expenseCentavos": 5050
+          },
+          {
+            "date": "2026-12-13",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-14",
+            "label": "14",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-15",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-16",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-17",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-18",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-19",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-20",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-21",
+            "label": "21",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-22",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-23",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-24",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-25",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-26",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-27",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-28",
+            "label": "28",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-29",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-30",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-31",
+            "label": "",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": [
+          {
+            "id": "other",
+            "name": "Other",
+            "icon": "receipt",
+            "tone": "gray",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ]
+      },
+      "budgets": [
+        {
+          "id": "budget-mxkd4lc0-0e97rxp2",
+          "period": "monthly",
+          "categoryId": "category-mxkd4lc0-01anm6c3",
+          "categoryName": "Renamed",
+          "limitCentavos": 12000,
+          "startsOn": "2026-12-12",
+          "endsOn": "2026-12-12",
+          "spentCentavos": 5050,
+          "remainingCentavos": 6950,
+          "utilizationPercent": 42,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "highest-spending-category",
+          "title": "Your highest spending category",
+          "detail": "Renamed has the most recorded spending this period."
+        },
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        },
+        {
+          "id": "cash-flow",
+          "title": "Income and spending",
+          "detail": "Recorded income is at least as high as recorded spending this period."
+        },
+        {
+          "id": "responsible-spending",
+          "title": "Responsible spending tip",
+          "detail": "Review needs, wants and other expenses before the next spending period, and keep enough for essential costs."
+        },
+        {
+          "id": "realistic-savings",
+          "title": "Savings goal check",
+          "detail": "Review your contribution pace and adjust a goal only if its target still feels realistic for your current budget."
+        }
+      ]
+    }
+  },
+  {
+    "label": "monthly:2026-12-13",
+    "analytics": {
+      "analytics": {
+        "period": "monthly",
+        "range": {
+          "startDate": "2026-12-01",
+          "endDateExclusive": "2027-01-01"
+        },
+        "previousRange": {
+          "startDate": "2026-11-01",
+          "endDateExclusive": "2026-12-01"
+        },
+        "incomeCentavos": 50050,
+        "expenseCentavos": 5050,
+        "savingsContributionsCentavos": 25000,
+        "savingsWithdrawalsCentavos": 5000,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [
+          {
+            "id": "category-mxkd4lc0-01anm6c3",
+            "name": "Renamed",
+            "icon": "book",
+            "tone": "blue",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ],
+        "incomeSources": [
+          {
+            "id": "income_allowance",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "amountCentavos": 50050,
+            "percent": 100
+          }
+        ],
+        "spendingTrend": [
+          {
+            "date": "2026-12-01",
+            "label": "1",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-02",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-03",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-04",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-05",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-06",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-07",
+            "label": "7",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-08",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-09",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-10",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-11",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-12",
+            "label": "",
+            "expenseCentavos": 5050
+          },
+          {
+            "date": "2026-12-13",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-14",
+            "label": "14",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-15",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-16",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-17",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-18",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-19",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-20",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-21",
+            "label": "21",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-22",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-23",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-24",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-25",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-26",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-27",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-28",
+            "label": "28",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-29",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-30",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-31",
+            "label": "",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": [
+          {
+            "id": "other",
+            "name": "Other",
+            "icon": "receipt",
+            "tone": "gray",
+            "amountCentavos": 5050,
+            "percent": 100
+          }
+        ]
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0fjve415",
+          "period": "monthly",
+          "categoryId": "category-mxkd4lc0-01anm6c3",
+          "categoryName": "Renamed",
+          "limitCentavos": 15000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 5050,
+          "remainingCentavos": 9950,
+          "utilizationPercent": 34,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "highest-spending-category",
+          "title": "Your highest spending category",
+          "detail": "Renamed has the most recorded spending this period."
+        },
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        },
+        {
+          "id": "cash-flow",
+          "title": "Income and spending",
+          "detail": "Recorded income is at least as high as recorded spending this period."
+        },
+        {
+          "id": "responsible-spending",
+          "title": "Responsible spending tip",
+          "detail": "Review needs, wants and other expenses before the next spending period, and keep enough for essential costs."
+        },
+        {
+          "id": "realistic-savings",
+          "title": "Savings goal check",
+          "detail": "Review your contribution pace and adjust a goal only if its target still feels realistic for your current budget."
+        }
+      ]
+    }
+  },
+  {
+    "label": "monthly:2027-01-01",
+    "analytics": {
+      "analytics": {
+        "period": "monthly",
+        "range": {
+          "startDate": "2027-01-01",
+          "endDateExclusive": "2027-02-01"
+        },
+        "previousRange": {
+          "startDate": "2026-12-01",
+          "endDateExclusive": "2027-01-01"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 50050,
+        "previousExpenseCentavos": 5050,
+        "previousPeriodTransactionCount": 2,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2027-01-01",
+            "label": "1",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-02",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-03",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-04",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-05",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-06",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-07",
+            "label": "7",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-08",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-09",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-10",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-11",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-12",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-13",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-14",
+            "label": "14",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-15",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-16",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-17",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-18",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-19",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-20",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-21",
+            "label": "21",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-22",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-23",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-24",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-25",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-26",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-27",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-28",
+            "label": "28",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-29",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-30",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2027-01-31",
+            "label": "",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0fjve415",
+          "period": "monthly",
+          "categoryId": "category-mxkd4lc0-01anm6c3",
+          "categoryName": "Renamed",
+          "limitCentavos": 15000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 0,
+          "remainingCentavos": 15000,
+          "utilizationPercent": 0,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "spending-decreased",
+          "title": "Spending decreased",
+          "detail": "Recorded expenses are lower than in the previous comparable period."
+        },
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        }
+      ]
+    }
+  },
+  {
+    "label": "monthly:2028-02-29",
+    "analytics": {
+      "analytics": {
+        "period": "monthly",
+        "range": {
+          "startDate": "2028-02-01",
+          "endDateExclusive": "2028-03-01"
+        },
+        "previousRange": {
+          "startDate": "2028-01-01",
+          "endDateExclusive": "2028-02-01"
+        },
+        "incomeCentavos": 0,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 0,
+        "savingsWithdrawalsCentavos": 0,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [],
+        "incomeSources": [],
+        "spendingTrend": [
+          {
+            "date": "2028-02-01",
+            "label": "1",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-02",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-03",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-04",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-05",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-06",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-07",
+            "label": "7",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-08",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-09",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-10",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-11",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-12",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-13",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-14",
+            "label": "14",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-15",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-16",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-17",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-18",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-19",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-20",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-21",
+            "label": "21",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-22",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-23",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-24",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-25",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-26",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-27",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-28",
+            "label": "28",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2028-02-29",
+            "label": "",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [
+        {
+          "id": "budget-mxlskg00-0fjve415",
+          "period": "monthly",
+          "categoryId": "category-mxkd4lc0-01anm6c3",
+          "categoryName": "Renamed",
+          "limitCentavos": 15000,
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "spentCentavos": 0,
+          "remainingCentavos": 15000,
+          "utilizationPercent": 0,
+          "status": "normal"
+        }
+      ],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        }
+      ]
+    }
+  },
+  {
+    "label": "invalid:0",
+    "rejected": true
+  },
+  {
+    "label": "invalid:-1",
+    "rejected": true
+  },
+  {
+    "label": "invalid:1.5",
+    "rejected": true
+  },
+  {
+    "label": "invalid:100000000000",
+    "rejected": true
+  },
+  {
+    "label": "invalid:9007199254740992",
+    "rejected": true
+  },
+  {
+    "label": "invalid-date",
+    "rejected": true
+  },
+  {
+    "label": "edit-opening",
+    "rejected": true
+  },
+  {
+    "label": "delete-opening",
+    "rejected": true
+  },
+  {
+    "label": "roundtrip",
+    "backup": {
+      "application": "com.rbc.royalbudgetingcompanion",
+      "formatVersion": 1,
+      "schemaVersion": 3,
+      "exportedAt": "2026-12-13T12:00:00.000Z",
+      "preferences": {
+        "version": 3,
+        "onboardingComplete": true,
+        "role": "student",
+        "preferredName": "Synthetic",
+        "preferredBudgetPeriod": "monthly",
+        "appearance": "light",
+        "hideBalances": false,
+        "hapticsEnabled": true,
+        "motionPreference": "system",
+        "tutorialCompleted": false,
+        "tutorialDismissed": false,
+        "pendingStartingBalance": {
+          "sourceId": "rbc-initial-balance-v1",
+          "centavos": 100000,
+          "imported": true
+        }
+      },
+      "data": {
+        "userProfiles": [
+          {
+            "id": "local",
+            "role": "student",
+            "preferredName": "Synthetic",
+            "currency": "PHP",
+            "preferredPeriod": "monthly",
+            "appearance": "light",
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "categories": [
+          {
+            "id": "category-mxkd4lc0-01anm6c3",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Renamed",
+            "icon": "book",
+            "tone": "blue",
+            "expenseClassification": "other",
+            "sortOrder": 0,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_food",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Food & drinks",
+            "icon": "utensils",
+            "tone": "orange",
+            "expenseClassification": "needs",
+            "sortOrder": 1,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_health",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Health & care",
+            "icon": "heart",
+            "tone": "pink",
+            "expenseClassification": "needs",
+            "sortOrder": 7,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_household",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Household",
+            "icon": "home",
+            "tone": "gray",
+            "expenseClassification": "needs",
+            "sortOrder": 5,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_mobile",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Mobile & data",
+            "icon": "smartphone",
+            "tone": "pink",
+            "expenseClassification": "wants",
+            "sortOrder": 4,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_other",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Other expense",
+            "icon": "receipt",
+            "tone": "gray",
+            "expenseClassification": "other",
+            "sortOrder": 8,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_school",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "School & learning",
+            "icon": "book",
+            "tone": "purple",
+            "expenseClassification": "needs",
+            "sortOrder": 3,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_shopping",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Shopping",
+            "icon": "shopping-bag",
+            "tone": "orange",
+            "expenseClassification": "wants",
+            "sortOrder": 6,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "expense_transport",
+            "profileId": "local",
+            "kind": "expense",
+            "name": "Transport",
+            "icon": "bus",
+            "tone": "blue",
+            "expenseClassification": "needs",
+            "sortOrder": 2,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_allowance",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "expenseClassification": null,
+            "sortOrder": 1,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_gift",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Gift",
+            "icon": "heart",
+            "tone": "pink",
+            "expenseClassification": null,
+            "sortOrder": 3,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_other",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Other income",
+            "icon": "sparkles",
+            "tone": "purple",
+            "expenseClassification": null,
+            "sortOrder": 4,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "income_scholarship",
+            "profileId": "local",
+            "kind": "income",
+            "name": "Scholarship",
+            "icon": "book",
+            "tone": "blue",
+            "expenseClassification": null,
+            "sortOrder": 2,
+            "archivedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "savingsGoals": [
+          {
+            "id": "goal-mxkd4lc0-03vyuj0a",
+            "profileId": "local",
+            "name": "Fixture goal",
+            "targetCentavos": 20000,
+            "targetDate": "2027-01-01",
+            "icon": "piggy-bank",
+            "status": "active",
+            "hiddenAt": null,
+            "deletedAt": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "opening:rbc-initial-balance-v1",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": null,
+            "kind": "opening",
+            "amountCentavos": 100000,
+            "occurredOn": "2026-12-12",
+            "note": "Starting balance",
+            "sourceId": "rbc-initial-balance-v1",
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-056mgpcd",
+            "profileId": "local",
+            "categoryId": "income_allowance",
+            "goalId": null,
+            "kind": "income",
+            "amountCentavos": 50050,
+            "occurredOn": "2026-12-12",
+            "note": "income",
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-07rxp20k",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": "goal-mxkd4lc0-03vyuj0a",
+            "kind": "contribution",
+            "amountCentavos": 25000,
+            "occurredOn": "2026-12-01",
+            "note": "backdated",
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-092lb8co",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": "goal-mxkd4lc0-03vyuj0a",
+            "kind": "withdrawal",
+            "amountCentavos": 5000,
+            "occurredOn": "2026-12-12",
+            "note": null,
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          },
+          {
+            "id": "tx-mxkd4lc0-0bnwjl0v",
+            "profileId": "local",
+            "categoryId": null,
+            "goalId": "goal-mxkd4lc0-03vyuj0a",
+            "kind": "withdrawal",
+            "amountCentavos": 1000,
+            "occurredOn": "2026-11-30",
+            "note": null,
+            "sourceId": null,
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-12T12:00:00.000Z"
+          }
+        ],
+        "budgets": [
+          {
+            "id": "budget-mxkd4lc0-0e97rxp2",
+            "profileId": "local",
+            "categoryId": "category-mxkd4lc0-01anm6c3",
+            "period": "monthly",
+            "limitCentavos": 12000,
+            "startsOn": "2026-12-12",
+            "endsOn": "2026-12-12",
+            "createdAt": "2026-12-12T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "budget-mxlskg00-0guj0ad8",
+            "profileId": "local",
+            "categoryId": null,
+            "period": "daily",
+            "limitCentavos": 1000,
+            "startsOn": "2026-12-13",
+            "endsOn": null,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "budget-mxlskg00-0i56mgpc",
+            "profileId": "local",
+            "categoryId": null,
+            "period": "weekly",
+            "limitCentavos": 10000,
+            "startsOn": "2026-12-13",
+            "endsOn": null,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          }
+        ],
+        "appMetadata": []
+      }
+    },
+    "summary": {
+      "openingBalanceCentavos": 100000,
+      "incomeCentavos": 50050,
+      "expenseCentavos": 0,
+      "savingsContributionsCentavos": 25000,
+      "savingsWithdrawalsCentavos": 6000,
+      "savingsBalanceCentavos": 19000,
+      "availableBalanceCentavos": 131050,
+      "totalFundsCentavos": 150050
+    },
+    "analytics": {
+      "analytics": {
+        "period": "monthly",
+        "range": {
+          "startDate": "2026-12-01",
+          "endDateExclusive": "2027-01-01"
+        },
+        "previousRange": {
+          "startDate": "2026-11-01",
+          "endDateExclusive": "2026-12-01"
+        },
+        "incomeCentavos": 50050,
+        "expenseCentavos": 0,
+        "savingsContributionsCentavos": 25000,
+        "savingsWithdrawalsCentavos": 5000,
+        "previousIncomeCentavos": 0,
+        "previousExpenseCentavos": 0,
+        "previousPeriodTransactionCount": 0,
+        "expenseCategories": [],
+        "incomeSources": [
+          {
+            "id": "income_allowance",
+            "name": "Allowance",
+            "icon": "wallet",
+            "tone": "green",
+            "amountCentavos": 50050,
+            "percent": 100
+          }
+        ],
+        "spendingTrend": [
+          {
+            "date": "2026-12-01",
+            "label": "1",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-02",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-03",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-04",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-05",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-06",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-07",
+            "label": "7",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-08",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-09",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-10",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-11",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-12",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-13",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-14",
+            "label": "14",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-15",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-16",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-17",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-18",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-19",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-20",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-21",
+            "label": "21",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-22",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-23",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-24",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-25",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-26",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-27",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-28",
+            "label": "28",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-29",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-30",
+            "label": "",
+            "expenseCentavos": 0
+          },
+          {
+            "date": "2026-12-31",
+            "label": "",
+            "expenseCentavos": 0
+          }
+        ],
+        "expenseClassifications": []
+      },
+      "budgets": [],
+      "savingsGoals": [
+        {
+          "id": "goal-mxkd4lc0-03vyuj0a",
+          "name": "Fixture goal",
+          "targetCentavos": 20000,
+          "targetDate": "2027-01-01",
+          "icon": "piggy-bank",
+          "status": "active",
+          "hiddenAt": null,
+          "deletedAt": null,
+          "balanceCentavos": 19000
+        }
+      ],
+      "insights": [
+        {
+          "id": "savings-progress",
+          "title": "Savings progress",
+          "detail": "You have recorded savings toward Fixture goal."
+        },
+        {
+          "id": "cash-flow",
+          "title": "Income and spending",
+          "detail": "Recorded income is at least as high as recorded spending this period."
+        },
+        {
+          "id": "realistic-savings",
+          "title": "Savings goal check",
+          "detail": "Review your contribution pace and adjust a goal only if its target still feels realistic for your current budget."
+        }
+      ]
+    }
+  }
+]

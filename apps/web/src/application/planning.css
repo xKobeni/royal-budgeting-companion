@@ -1,0 +1,119 @@
+.rbc-plan-page {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 64px;
+}
+.rbc-plan-page small {
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 18px;
+}
+.rbc-period-navigation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 12px;
+}
+.rbc-period-navigation > button,
+.rbc-goal-icon-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.rbc-period-navigation > button:first-child {
+  justify-self: start;
+}
+.rbc-period-navigation > button:last-child {
+  justify-self: end;
+}
+.rbc-period-name {
+  text-transform: capitalize;
+  color: var(--subtle);
+}
+.rbc-plan-chip {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--purple);
+  font-size: 12px;
+  text-align: center;
+}
+.rbc-budget-card {
+  position: relative;
+}
+.rbc-budget-card-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.rbc-budget-card-trigger:hover {
+  background: color-mix(in srgb, var(--purple) 4%, transparent);
+}
+.rbc-budget-card:is([data-status="approaching"], [data-status="reached"]) .rbc-progress > span {
+  background: var(--warning);
+}
+.rbc-budget-card[data-status="overspent"] .rbc-progress > span {
+  background: var(--expense);
+}
+.rbc-budget-card[data-status="overspent"] .rbc-summary-amount {
+  color: var(--expense);
+}
+.rbc-savings-goal[data-status="complete"] .rbc-progress > span {
+  background: var(--income);
+}
+.rbc-plan-icon-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rbc-plan-icon-label .rbc-financial-icon {
+  flex: 0 0 40px;
+}
+.rbc-savings-goal h2,
+.rbc-savings-review strong {
+  overflow-wrap: anywhere;
+}
+.rbc-savings-review small {
+  display: block;
+}
+.rbc-savings-review button {
+  flex-shrink: 0;
+}
+.rbc-goal-icon-trigger {
+  justify-content: space-between;
+  min-height: 52px;
+}
+.rbc-goal-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 4px;
+  max-height: 208px;
+  overflow-y: auto;
+}
+.rbc-goal-icon-grid > button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+}
+.rbc-goal-icon-grid > button[aria-pressed="true"] {
+  border-color: var(--purple);
+}
+.rbc-sheet .rbc-modal-body {
+  min-width: 0;
+}

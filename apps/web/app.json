@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Royal Budgeting Companion",
+    "slug": "rbc-web-foundation",
+    "platforms": ["web"],
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-router"]
+  }
+}

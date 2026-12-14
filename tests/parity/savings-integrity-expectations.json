@@ -1,0 +1,19 @@
+[
+  { "label": "withdrawal-before-first-funding", "rejected": true },
+  { "label": "delete-historical-funding", "rejected": true },
+  { "label": "move-contribution-after-withdrawal", "rejected": true },
+  { "label": "reduce-historical-contribution", "rejected": true },
+  { "label": "backdate-withdrawal", "rejected": true },
+  { "label": "increase-historical-withdrawal", "rejected": true },
+  { "label": "moving-funding-between-goals", "rejected": true },
+  { "label": "valid-history-same-day-zero-and-corrections", "valid": true },
+  { "label": "cannot-hide-legacy-warning", "rejected": true },
+  { "label": "worsen-legacy-deficit", "rejected": true },
+  { "label": "extend-legacy-negative-interval", "rejected": true },
+  { "label": "cannot-reintroduce-repaired-deficit", "rejected": true },
+  { "label": "legacy-preserved-inspected-partially-and-fully-corrected", "valid": true },
+  { "label": "unrelated-operations-and-lifecycle-remain-available", "valid": true },
+  { "label": "legacy-withdrawal-deletion-repairs-history", "valid": true },
+  { "label": "cannot-delete-legacy-zero-balance-goal", "rejected": true },
+  { "label": "legacy-deleted-goals-remain-inspectable-and-repairable", "valid": true }
+]

@@ -1,0 +1,363 @@
+/* Application layout breakpoints. Keep viewport-dependent layout in CSS so routes and forms stay mounted. */
+:root {
+  --rbc-gutter: 12px;
+  --rbc-layout-gap: 12px;
+  --rbc-content-max: 760px;
+  --rbc-setup-max: 600px;
+  --rbc-rail-width: 0px;
+}
+
+.rbc-content,
+.rbc-header {
+  max-width: var(--rbc-content-max);
+  padding-inline-start: max(var(--rbc-gutter), env(safe-area-inset-left));
+  padding-inline-end: max(var(--rbc-gutter), env(safe-area-inset-right));
+}
+
+.rbc-setup-content {
+  width: min(100%, var(--rbc-setup-max));
+}
+
+.rbc-sidebar-brand,
+.rbc-shell-detail .rbc-bottom-nav {
+  display: none;
+}
+
+.rbc-quick-add {
+  right: max(
+    env(safe-area-inset-right),
+    calc(max(0px, (100vw - var(--rbc-rail-width) - var(--rbc-content-max)) / 2) + var(--rbc-gutter))
+  );
+}
+
+.rbc-adaptive-cards {
+  display: grid;
+  gap: var(--rbc-layout-gap);
+  min-width: 0;
+}
+
+.rbc-detail,
+.rbc-more-grid {
+  gap: var(--rbc-layout-gap);
+}
+
+.rbc-field,
+.rbc-field input,
+.rbc-field select,
+.rbc-segments,
+.rbc-modal-header > div,
+.rbc-modal-body {
+  min-inline-size: 0;
+}
+
+.rbc-field select {
+  text-overflow: ellipsis;
+}
+
+.rbc-sheet .rbc-modal-header,
+.rbc-sheet .rbc-modal-body,
+.rbc-sheet footer {
+  padding-inline-start: max(16px, env(safe-area-inset-left));
+  padding-inline-end: max(16px, env(safe-area-inset-right));
+}
+
+.rbc-modal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.rbc-sheet[open] {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.rbc-modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.rbc-modal-header,
+.rbc-modal footer {
+  min-inline-size: 0;
+}
+
+.rbc-trend-chart {
+  max-inline-size: 100%;
+  height: auto;
+}
+
+@media (min-width: 360px) {
+  :root {
+    --rbc-gutter: 16px;
+    --rbc-layout-gap: 14px;
+  }
+
+  .rbc-sheet .rbc-modal-header,
+  .rbc-sheet .rbc-modal-body,
+  .rbc-sheet footer {
+    padding-inline-start: max(20px, env(safe-area-inset-left));
+    padding-inline-end: max(20px, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 600px) {
+  :root {
+    --rbc-gutter: 24px;
+    --rbc-layout-gap: 16px;
+  }
+
+  .rbc-home,
+  .rbc-adaptive-cards,
+  .rbc-more-grid,
+  .rbc-activity-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .rbc-home > :not(.rbc-home-plan),
+  .rbc-adaptive-cards > :only-child,
+  .rbc-more-grid > .rbc-card,
+  .rbc-activity-filters > :not(.rbc-field) {
+    grid-column: 1 / -1;
+  }
+
+  .rbc-activity-filters > .rbc-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .rbc-intro-page {
+    gap: 24px;
+  }
+
+  .rbc-sheet {
+    width: min(600px, calc(100% - 2 * var(--rbc-gutter)));
+  }
+
+  .rbc-setup:has(.rbc-introduction) {
+    --rbc-setup-max: 760px;
+  }
+}
+
+@media (min-width: 600px) and (orientation: landscape) and (max-height: 600px) {
+  .rbc-intro-page,
+  .rbc-starting-balance {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 12px;
+  }
+
+  .rbc-intro-page {
+    justify-items: center;
+    text-align: left;
+  }
+
+  .rbc-starting-balance > .rbc-field-label,
+  .rbc-starting-balance > p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .rbc-starting-balance > .rbc-keypad {
+    margin: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --rbc-content-max: 960px;
+    --rbc-setup-max: 760px;
+    --rbc-layout-gap: 20px;
+  }
+
+  .rbc-activity-filters > .rbc-field:first-child,
+  .rbc-activity-filters > .rbc-segments {
+    grid-column: auto;
+  }
+
+  .rbc-budget-controls,
+  .rbc-settings-screen,
+  .rbc-insights-screen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .rbc-budget-controls > :not(.rbc-period-navigation, .rbc-field),
+  .rbc-settings-screen > :not(.rbc-financial-stack),
+  .rbc-insights-screen > :not(section),
+  .rbc-insights-screen > .rbc-empty-state {
+    grid-column: 1 / -1;
+  }
+
+  .rbc-budget-controls > .rbc-period-navigation {
+    align-self: end;
+    min-height: 48px;
+  }
+
+  .rbc-detail:not(.rbc-settings-screen, .rbc-insights-screen, .rbc-categories-screen) {
+    width: min(100%, 680px);
+    margin-inline: auto;
+  }
+
+  .rbc-roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rbc-role {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rbc-role input {
+    top: 24px;
+    transform: none;
+  }
+
+  .rbc-role > span {
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --rbc-rail-width: 208px;
+    --rbc-gutter: 28px;
+    --rbc-content-max: 1080px;
+  }
+
+  .rbc-shell,
+  .rbc-shell-detail {
+    padding-inline-start: var(--rbc-rail-width);
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .rbc-header > .rbc-crest {
+    display: none;
+  }
+
+  .rbc-header {
+    min-height: 82px;
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+
+  .rbc-header h1 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .rbc-bottom-nav,
+  .rbc-shell-detail .rbc-bottom-nav {
+    --rbc-nav-orientation: sidebar;
+    --rbc-rail-top: max(16px, env(safe-area-inset-top));
+    --rbc-rail-brand-height: 76px;
+    --rbc-rail-row: 48px;
+    --rbc-rail-gap: 4px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    transform: none;
+    width: var(--rbc-rail-width);
+    max-width: none;
+    height: 100dvh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--rbc-rail-brand-height) repeat(5, var(--rbc-rail-row));
+    align-content: start;
+    gap: var(--rbc-rail-gap);
+    padding: var(--rbc-rail-top) 12px max(12px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+    border: 0;
+    border-inline-end: 1px solid var(--line);
+    box-shadow: none;
+    display: grid;
+    overflow: auto;
+  }
+
+  .rbc-bottom-nav::before {
+    left: max(12px, env(safe-area-inset-left));
+    top: calc(var(--rbc-rail-top) + var(--rbc-rail-brand-height) + var(--rbc-rail-gap) + 10px);
+    width: 3px;
+    height: 28px;
+    transform: translateY(calc(var(--tab-index) * (var(--rbc-rail-row) + var(--rbc-rail-gap))));
+    pointer-events: none;
+  }
+
+  .rbc-sidebar-brand {
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .rbc-sidebar-brand .rbc-brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .rbc-sidebar-brand .rbc-brand small {
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .rbc-nav-link {
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 8px;
+    padding-inline: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  .rbc-nav-link.is-current,
+  .rbc-nav-link[data-section-current] {
+    background: var(--lavender);
+    color: var(--purple);
+  }
+
+  .rbc-nav-link > span {
+    padding: 4px;
+  }
+
+  .rbc-nav-link b {
+    text-align: start;
+  }
+
+  .rbc-tour-pointer.is-side {
+    left: -5px;
+    bottom: auto;
+  }
+
+  .rbc-quick-add {
+    bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .rbc-home > .rbc-home-primary {
+    grid-column: auto;
+    align-self: stretch;
+  }
+
+  .rbc-sheet {
+    inset: 0;
+    margin: auto;
+    max-height: min(760px, calc(100dvh - 48px));
+    border-radius: 24px;
+    animation-name: rbc-dialog-in;
+  }
+
+  .rbc-sheet.is-closing {
+    animation-name: rbc-dialog-out;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --rbc-content-max: 1240px;
+    --rbc-rail-width: 224px;
+    --rbc-gutter: 36px;
+    --rbc-layout-gap: 24px;
+  }
+
+  .rbc-more-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

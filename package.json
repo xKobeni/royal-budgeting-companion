@@ -16,7 +16,9 @@
     "db:generate": "drizzle-kit generate",
     "typecheck": "tsc --noEmit",
     "doctor": "npx expo-doctor",
-    "test:data-management": "node --test src/core/dataManagement/__tests__/*.test.mjs"
+    "test:data-management": "node --test src/core/dataManagement/__tests__/*.test.mjs",
+    "test:shared": "node --test packages/shared/tests/*.test.mjs",
+    "test:phase07c": "node --test src/core/financial/__tests__/*.test.mjs src/core/database/__tests__/*.test.mjs src/core/dataManagement/__tests__/*.test.mjs src/storage/__tests__/*.test.mjs src/utils/__tests__/*.test.mjs packages/shared/tests/*.test.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",

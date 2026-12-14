@@ -1,5 +1,27 @@
 # Financial rules — domain contracts (Phases 04E–04G)
 
+## Phase 07C preservation notes
+
+The authoritative implementation now lives in `packages/shared/src`, with native SQLite and browser IndexedDB adapters. Phase 07C extracted the original aggregate-only savings validation. The owner accepted that technical implementation and authorized Phase 07C.1 to correct its historical gap on both platforms. The original parity fixture remains frozen; its formerly accepted withdrawal before funding now rejects, with the difference asserted separately and the original records still importable as legacy data.
+
+## Phase 07C.1 — historical savings policy
+
+`savingsHistory.ts` groups each goal's contributions and withdrawals by local `YYYY-MM-DD` date, sorts dates, and calculates integer-centavo day-end balances. All transfers on the same date form one unordered net movement: neither random identifiers, insertion order nor timestamps establish intraday funding. An exact zero balance is valid. A command still needs sufficient stored funding when submitted; no future, unrecorded contribution is assumed. Records themselves are never reordered.
+
+For every goal affected by a transaction create, amount/date/kind/goal edit or deletion, compare the before and after balance at every date boundary in their union, carrying balances across dates with no entries. Require `after(date) >= min(0, before(date))`, as well as the existing nonnegative final balance. This prevents a new negative interval, a deeper deficit or an extension of a legacy negative interval. Checking only the lowest balance would miss such extensions. Compare against the state immediately before each command: partial repair is allowed, and later commands cannot undo that improvement by reintroducing a deficit.
+
+Existing aggregate-valid but historically inconsistent records remain readable, exportable and restorable through the unchanged format-1/schema-3 codec. Restore does not repair or reject them merely for historical inconsistency. No migration, fabricated funding, date alteration or silent deletion occurs. `getSavingsHistoryDiagnostics()` reports affected goal IDs/names, first invalid date, minimum/current balance and dated contribution/withdrawal/closing totals, including archived, hidden and deleted goals. It is a read-only projection; use existing transaction queries to inspect exact records. Corrections use normal edits/deletions/contributions and the same atomic guard. Income, expenses, budgets, other goals and reads remain available.
+
+Goal metadata/target edits, archive and restore keep their existing rules. New transfers to archived/deleted goals remain prohibited; existing linked transactions retain the established correction path. Hiding or soft-deleting a goal with an unresolved historical deficit rejects rather than burying it, even if its final balance is zero. Existing hidden/deleted legacy goals remain diagnosable and their linked transactions can be corrected. No goal is automatically restored or unhidden.
+
+Proposed Phase 07D and future native warning: **“Some withdrawals are dated before available savings. Your records have been kept. Review this goal's dated contributions and withdrawals. Changes that worsen the discrepancy are blocked.”** Show a review action, first affected date and deficit, explain that same-day transfers are netted, and include affected archived/hidden/deleted goals in the review list. Do not block the rest of the application or require account deletion. This warning/review UI is proposed, not implemented in 07C.1; native callers already receive the descriptive validation error.
+
+## Preserved calculation and storage contracts
+
+Likewise, the established input utility sanitizes pasted characters and truncates excess decimal digits; it is not a strict arbitrary-string parser, and unsafe values passed directly to the display formatter render its existing fallback. Blank/zero starting funds are represented by no pending opening record; actual ledger amounts remain positive. These implementation details are preserved, not newly declared financial policies. Portable backup validation and SQLite constraints retain their previous acceptance/rejection behavior.
+
+Transaction edits update existing rows/updatedAt as on Android; Phase 07C does not invent per-transaction audit revision tables. Browser storage revisions coordinate committed changes and are not a second balance or financial history. Category archive/restore and savings hide/archive/delete tombstones retain existing references; no new hard-delete behavior was added.
+
 All money is PHP represented by safe integers in centavos, e.g. ₱100.50 = 10050. Parse input as validated decimal text with up to two fractional digits, not by multiplying an imprecise float. Reject zero/negative transaction magnitudes, invalid local calendar dates, overflow and malformed values; allow an explicitly recorded opening balance to be zero. Use checked integer arithmetic for sums and localized PHP display. A negative available balance may be recorded and clearly shown with a warning; do not silently clamp it.
 
 | Entry                |  Available funds | Expenses | Allocated savings |
