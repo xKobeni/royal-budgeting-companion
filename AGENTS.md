@@ -37,8 +37,8 @@ Apply this policy to all subsequent RBC development phases.
 
 ## Active milestone
 
-The owner authorized Phase 07G for cross-platform release verification and confirmed regression fixes. Record automated and physical-device results separately in `docs/development/PHASE-07G-VERIFICATION.md`. Build with `npm run build` from `apps/web` so the manifest and verified release cache are generated. Keep service-worker updates waiting until prior clients close. Cache cleanup may remove only RBC release caches. Preserve IndexedDB, financial rules, backup format 1/schema 3, downloaded files and Android behavior.
+The owner authorized Phase 07H for Vercel configuration and local production verification. Keep `vercel.json` at the repository root and publish only `apps/web/dist`. Keep the Vercel SPA rewrite and shell cache headers aligned with the service worker when routes change. Keep service-worker updates waiting until prior clients close. Cache cleanup may remove only RBC release caches. Preserve IndexedDB, financial rules, backup format 1/schema 3, downloaded files and Android behavior.
 
 The browser also exposes protected `/analytics`, `/categories`, `/settings`, `/help`, `/privacy` and `/about` routes. `/proof` and `/repository-lab` require `EXPO_PUBLIC_RBC_TECHNICAL_ROUTES=1` and must stay disabled in public deployments. Keep `packages/shared` in EAS uploads and `/apps/web/` excluded.
 
-Stop for owner approval after Phase 07G. Phase 07H and deployment await separate authorization.
+Stop for owner approval before redeployment. Keep the official marketing website outside this milestone.

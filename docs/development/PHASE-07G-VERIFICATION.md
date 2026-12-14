@@ -4,12 +4,15 @@
 
 - Native and web TypeScript checks and the production web export passed. The default export and the fixture-enabled browser test build used separate outputs.
 - All 71 native and shared Node tests passed. Coverage included SQLite migration and ledger behavior, exact centavos, dated savings balances, backup validation, rollback, and deletion recovery.
+- All 223 distinct browser checks passed after targeted reruns, with 77 in Chromium, 73 in Firefox and 73 in WebKit. The count uses the latest result for each engine and test. Initial runs exposed cross-tab routing and focus regressions, test artifact collisions, short test waits and a difference in Firefox offline emulation.
 - Chromium, Firefox, and WebKit passed the production responsive layouts from 360 px phones to 1440 px desktops, including short landscape layouts, charts, theme changes, overlays and keyboard focus. Chromium also passed touch swipes and the installability probe.
 - All three engines passed offline writes and reload persistence with the preview connection cut, plus failed and staged updates that preserve records. Browser tests used a frozen Android backup fixture, verified the exported records, and exercised rollback and interrupted deletion.
 - Local headless cold setup reached the form in 3.7–5.4 seconds across Chromium, Firefox, and WebKit, including the intentional 2.5-second splash. The export contains about 5.3 MB of uncompressed JavaScript. The onboarding-to-Insights smoke check observed zero uncaught page errors or unexpected HTTP failures. WebKit reported that it ignored the `interactive-widget` viewport setting.
 - Repository-wide lint failed on generated bundles and existing source violations. An Android runtime was unavailable. Release-device behavior and load times over the intended host remain pending.
 
 The browser fixes preserve the active URL through cross-tab reset or restore recovery and return focus to the Home quick-action or Settings back button after cancelling an overlay. Browser test reruns used isolated artifacts and longer waits for the deliberate splash and release-cache installation.
+
+Release readiness remains pending physical-device verification and owner approval. Chromium's automated installability probe does not exercise the operating-system install dialog. Playwright WebKit does not exercise iOS Add to Home Screen.
 
 ## Physical-device checklist
 

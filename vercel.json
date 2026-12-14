@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix apps/web --include=dev",
+  "buildCommand": "EXPO_PUBLIC_RBC_TECHNICAL_ROUTES=0 npm --prefix apps/web run build",
+  "outputDirectory": "apps/web/dist",
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/(setup|home|activity|budget|savings|more|analytics|categories|settings|help|privacy|about|proof|repository-lab)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/(index\\.html|sw\\.js|manifest\\.json|icons/.*|setup|home|activity|budget|savings|more|analytics|categories|settings|help|privacy|about|proof|repository-lab)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/((?:_expo/static|assets)/.*[.-][0-9a-f]{32}(?:(?:@|%40)[0-9]+x)?\\.[^/]+)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

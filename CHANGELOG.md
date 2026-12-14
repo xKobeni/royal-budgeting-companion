@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 07H - 2026-12-14
+
+- Added repository-root Vercel configuration for the Expo PWA export, direct app URLs and release-aware cache headers. Documented the project settings and owner rollout checks.
+
 ## Phase 07G - 2026-12-14
 
 - Fixed cross-tab recovery so reopening local records returns to the route that was open before replacement.

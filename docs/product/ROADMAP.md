@@ -1,5 +1,13 @@
 # Roadmap and approval gates
 
+## Phase 07H — Vercel Deployment and 404 Fix, 2026-12-14
+
+Repository-root configuration builds only the web app and publishes `apps/web/dist`. Known app routes load the Expo shell directly. The shell and service worker revalidate while content-hashed assets use long-lived caching. See the [Vercel settings and rollout checks](../../apps/web/README.md#vercel-production-project). Owner approval is the gate before redeployment and a live smoke check.
+
+The live URL served the source manifest and icon while `/`, `/index.html`, `/activity` and `/sw.js` returned 404. That response pattern is consistent with publishing the public assets without the Expo export.
+
+Web typecheck, the root-invoked production build, and six Chromium smoke tests passed. Local validation checked the Vercel schema, the direct route and cache rules, and the hashes of all 65 precached files.
+
 ## Phase 07G — Cross-platform Verification, 2026-12-14
 
 Release verification covers Chromium, Firefox, WebKit, the production web export and the native/shared regression suite. Browser fixes preserve the intended route after external data replacement and restore focus after dismissing Home Quick Add or cancelling Settings discard. The [verification report and physical-device checklist](../development/PHASE-07G-VERIFICATION.md) record the evidence and outstanding release checks. Owner approval is required before Phase 07H.

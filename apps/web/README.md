@@ -20,6 +20,21 @@ The tour covers navigation and preferences. Back, Next, Skip, Finish and Escape 
 
 For Metro development, `npm start` retains the default-disabled technical boundary. It uses a different origin from the production preview. Keep the same hostname/port/browser profile to revisit the same IndexedDB data. Loopback preview does not provision physical-device HTTPS access.
 
+## Vercel production project
+
+In the PWA project, open **Settings → Build and Deployment**. Use these values or leave command overrides off so the repository's `vercel.json` supplies them. [Vercel build settings](https://vercel.com/docs/builds/configure-a-build)
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | Repository root (leave blank) |
+| Framework Preset | Other |
+| Node.js Version | 24.x |
+| Install Command | `npm ci --prefix apps/web --include=dev` |
+| Build Command | `EXPO_PUBLIC_RBC_TECHNICAL_ROUTES=0 npm --prefix apps/web run build` |
+| Output Directory | `apps/web/dist` |
+
+Confirm the PWA project is connected to this repository and `rbc-app-companion.vercel.app` is assigned to its production deployment. After approval, deploy the commit containing the root configuration. Open `/`, refresh `/activity`, and confirm `/manifest.json` and `/sw.js` return their files and revalidation headers. Then confirm offline readiness in **More**. Use the existing production hostname to keep access to its IndexedDB data.
+
 ## Installation and offline use
 
 Use **More → Install and offline**. Chromium can offer **Install RBC** when its prompt is available. On iPhone or iPad, open RBC in Safari, use Share and Add to Home Screen, then enable Open as Web App if offered. [Apple’s installation instructions](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27).
